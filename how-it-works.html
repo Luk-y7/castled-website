@@ -37,12 +37,16 @@ details[open] .chev{transform:rotate(180deg)}
     .rail-3{animation:rail-on linear both;animation-timeline:--s3;animation-range:cover 0% cover 100%}
   }
 }
+/* sticky top bar: same color as the page so it is invisible at the top; a faint edge fades in once you scroll */
+.bar{position:sticky;top:0;z-index:100;background:rgba(11,12,16,0.82);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid #1A1C21}
+@supports (animation-timeline: scroll()){@media (prefers-reduced-motion: no-preference){.bar{border-bottom-color:transparent;animation:bar-edge linear both;animation-timeline:scroll(root block);animation-range:0px 64px}@keyframes bar-edge{to{border-bottom-color:#1A1C21}}}}
+@media (max-width: 720px){.bar header{padding-top:12px !important;padding-bottom:12px !important}}
 </style>
 </head>
 <body>
 <div style="min-height: 100vh; display: flex; flex-direction: column; background: #0B0C10; color: #E9EAEE; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.5">
 
-  <header style="width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px">
+  <div class="bar"><header style="width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px">
     <a href="index.html" style="display: flex; align-items: center; gap: 10px; color: #E9EAEE; text-decoration: none; font-family: 'IBM Plex Sans', Inter, system-ui, sans-serif; font-size: 17px; font-weight: 600; letter-spacing: -0.01em">
       <svg viewBox="0 0 64 64" width="22" height="22" aria-hidden="true"><path d="M8 20V8H20M44 8H56V20M56 44V56H44M20 56H8V44" fill="none" stroke="#E9EAEE" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path><g fill="#E9EAEE"><rect x="19" y="19" width="8" height="8" rx="1"></rect><rect x="37" y="19" width="8" height="8" rx="1"></rect><rect x="19" y="37" width="8" height="8" rx="1"></rect><rect x="37" y="37" width="8" height="8" rx="1"></rect></g><g fill="#3A3F4B"><rect x="28" y="19" width="8" height="8" rx="1"></rect><rect x="19" y="28" width="8" height="8" rx="1"></rect><rect x="37" y="28" width="8" height="8" rx="1"></rect><rect x="28" y="37" width="8" height="8" rx="1"></rect></g><rect x="28" y="28" width="8" height="8" rx="1" fill="#FF5A36"></rect></svg>
       Castled
@@ -53,7 +57,7 @@ details[open] .chev{transform:rotate(180deg)}
       <a href="faq.html">FAQ</a>
     </nav>
     <a href="early-access.html" class="btn-primary" style="height: 36px; display: flex; align-items: center; padding: 0 16px; border-radius: 8px; background: #E9EAEE; color: #0B0C10; font-size: 14px; font-weight: 600; text-decoration: none">Get early access</a>
-  </header>
+  </header></div>
 
   <main style="flex: 1; width: 100%; overflow-x: clip">
     <section class="split" style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 72px 24px 120px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 56px 96px">
