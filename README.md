@@ -27,7 +27,7 @@ Cloudflare Pages deploys this repo from `main` automatically. There is no build 
 
 ## Early access form setup
 
-The form posts to `/api/early-access`, which saves each application in Workers KV. Do this once in the Cloudflare dashboard:
+The form posts to `/api/early-access`, which saves each application in Workers KV. This is already set up for the `castled` project (namespace `castled-early-access`, bound as `EARLY_ACCESS`). If you ever recreate the project, do this once in the Cloudflare dashboard:
 
 1. Storage & databases > KV > Create a namespace, for example `castled-early-access`.
 2. Workers & Pages > `castled` > Settings > Bindings > Add > KV namespace. Variable name `EARLY_ACCESS`, pick that namespace, save. Then redeploy (Deployments > the latest one > Retry deployment) so the binding takes effect.
