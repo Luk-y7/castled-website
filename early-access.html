@@ -134,8 +134,13 @@ button:focus-visible{outline:2px solid #5CC8FF;outline-offset:2px}
               <label for="ea-notes" style="font-size: 15px; font-weight: 500; color: #C9CCD3">Anything else? <span style="font-weight: 400; color: #7E828C">(optional)</span></label>
               <textarea id="ea-notes" name="notes" class="ea-field" rows="4" style="width: 100%; box-sizing: border-box; height: 48px; padding: 0 14px; border: 0; border-radius: 8px; background: #141519; color: #E9EAEE; font-size: 16px; height: auto; min-height: 120px; padding: 12px 14px; line-height: 1.5; resize: vertical; box-shadow: inset 0 0 0 1px #2A2C33"></textarea>
             </div>
+            <div aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden">
+              <label for="ea-website">Leave this empty</label>
+              <input id="ea-website" name="website" type="text" tabindex="-1" autocomplete="off" value="">
+            </div>
             <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding-top: 8px">
-              <button type="submit" class="btn-primary" style="height: 48px; padding: 0 28px; border: 0; border-radius: 8px; background: #E9EAEE; color: #0B0C10; font-size: 16px; font-weight: 600">Apply</button>
+              <button type="submit" id="ea-submit" class="btn-primary" style="height: 48px; padding: 0 28px; border: 0; border-radius: 8px; background: #E9EAEE; color: #0B0C10; font-size: 16px; font-weight: 600">Apply</button>
+              <p id="ea-form-error" role="alert" hidden style="margin: 0; font-size: 14px; line-height: 1.5; color: #F2B544">Something went wrong and your application wasn’t sent. Try again in a minute, or email <a href="mailto:lukevideo500@gmail.com" style="color: #F2B544">lukevideo500@gmail.com</a> instead.</p>
               <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #7E828C">We only use this to contact you about the beta. <a href="privacy.html" style="color: #9FA3AD">Privacy Policy</a></p>
             </div>
           </form>
@@ -177,6 +182,8 @@ button:focus-visible{outline:2px solid #5CC8FF;outline-offset:2px}
   var done = document.getElementById('ea-done');
   var email = document.getElementById('ea-email');
   var error = document.getElementById('ea-email-error');
+  var submit = document.getElementById('ea-submit');
+  var formError = document.getElementById('ea-form-error');
   var ON = { bg: 'rgba(92,200,255,0.10)', ring: 'inset 0 0 0 1.5px #5CC8FF', fg: '#E9EAEE' };
   var OFF = { bg: '#141519', ring: 'inset 0 0 0 1px #2A2C33', fg: '#C9CCD3' };
   function paint(button, on) {
@@ -215,11 +222,25 @@ button:focus-visible{outline:2px solid #5CC8FF;outline-offset:2px}
       var picked = group.querySelector('[aria-checked="true"]');
       application[group.dataset.name] = picked ? picked.textContent.trim() : '';
     });
-    // TODO: send `application` to a form service (for example a Cloudflare Pages Function) before showing the thank-you.
-    document.getElementById('ea-sent-to').textContent = address;
-    form.hidden = true;
-    done.hidden = false;
-    done.focus();
+    application.email = address;
+    submit.disabled = true;
+    submit.textContent = 'Sending…';
+    formError.hidden = true;
+    fetch('/api/early-access', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(application)
+    }).then(function (response) {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      document.getElementById('ea-sent-to').textContent = address;
+      form.hidden = true;
+      done.hidden = false;
+      done.focus();
+    }).catch(function () {
+      submit.disabled = false;
+      submit.textContent = 'Apply';
+      formError.hidden = false;
+    });
   });
 })();
 </script>
