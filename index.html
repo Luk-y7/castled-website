@@ -1,236 +1,373 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="google-site-verification" content="PtaEq6-3uDZ1T9f9fFpJ11fV06Lf4PaERFZX99YDh9M" />
-<title>Castled</title>
-<meta name="description" content="Castled: stream your Chess.com games to Twitch in three clicks. Free for Mac and Windows. In development.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<meta name="google-site-verification" content="PtaEq6-3uDZ1T9f9fFpJ11fV06Lf4PaERFZX99YDh9M">
+<title>Castled: stream your chess in three clicks</title>
+<meta name="description" content="Castled streams your chess games to Twitch or YouTube in three clicks. No OBS, no stream keys. For Mac and Windows.">
+<meta name="theme-color" content="#0B0C10">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=IBM+Plex+Sans:wght@600&display=swap">
 <style>
-/* VOICE: a confident indie product site, warm and plain-spoken, like a chess club that also runs a broadcast booth.
-   IDEA: a stream frame on a walnut chess table: the page shows the exact thing the app produces.
-   PICTURE: a large drawn stream preview: board mid-castle, webcam, LIVE badge, rating panel.
-   COLOUR and TYPE: walnut and maple from a wooden board, one broadcast-red accent; Archivo 800 titles, Archivo body.
-   LAYOUT: nav, hero (title + CTA beside the big preview), steps, features, fair play, plans, FAQ, footer. */
-:root{color-scheme:light dark;
-  --bg:light-dark(#f6efe3,#1d140f);--bg2:light-dark(#ece0cb,#271b14);
-  --ink:light-dark(#24180f,#f3e6cf);--mute:light-dark(#6b5544,#c2ad92);
-  --line:light-dark(#d9c7a8,#3d2c21);--red:#d62839;--maple:#e8cfa0;--walnut:#8f6240}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
-a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
-.alt{background:var(--bg2)}
-nav{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:16px max(5vw,16px)}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;text-decoration:none;letter-spacing:-.01em}
-.logo svg{width:30px;height:30px}
-.links{display:flex;flex-wrap:wrap;gap:4px 20px;margin-left:auto;align-items:center}
-.links a{text-decoration:none;color:var(--mute);font-weight:500;padding:10px 0}
-.links a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:10px;background:var(--red);color:#fff!important;font-weight:700;text-decoration:none;border:0}
-.btn:focus-visible,.links a:focus-visible{outline:3px solid var(--walnut);outline-offset:3px}
-.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
-h1{font-size:clamp(34px,4.6vw,52px);line-height:1.05;margin:0 0 18px;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
-h2{font-size:clamp(28px,3vw,36px);line-height:1.1;margin:0 0 20px;font-weight:800;letter-spacing:-.015em;text-wrap:balance}
-h3{font-size:19px;margin:0 0 6px;font-weight:700}
-.lede{font-size:17px;max-width:34em;color:var(--mute);margin:0 0 24px}
-.cta{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center}
-.small{font-size:14px;color:var(--mute)}
-.fig{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.55),0 0 0 1px var(--line)}
-.fig svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.cap{margin:10px 2px 0;font-size:13px;color:var(--mute)}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;list-style:none;padding:0;margin:0}
-.steps li{border-top:3px solid var(--ink);padding-top:16px}
-.steps b{display:block;font-size:30px;font-weight:800;line-height:1;margin-bottom:10px}
-.steps p,.feat p,.faq p{margin:0;color:var(--mute)}
-.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px 36px}
-.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.big{font-size:clamp(40px,6vw,64px);font-weight:800;line-height:1;letter-spacing:-.03em;margin:0 0 12px}
-.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.plan{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px}
-.plan ul{margin:10px 0 0;padding-left:20px;color:var(--mute)}
-.plan li{margin:4px 0}
-.faq details{border-top:1px solid var(--line);padding:14px 0}
-.faq summary{cursor:pointer;font-weight:700;font-size:17px;min-height:28px}
-.faq summary:focus-visible{outline:3px solid var(--walnut);outline-offset:3px}
-.faq p{margin-top:8px;max-width:60em}
-footer{border-top:1px solid var(--line)}
-footer p{margin:4px 0}
-.k,.r{transition:none}
-@media (prefers-reduced-motion:no-preference){
-  .k{animation:king 6s ease-in-out infinite}.r{animation:rook 6s ease-in-out infinite}
-  .arw{animation:fade 6s ease-in-out infinite}
+[hidden]{display:none !important}
+body{margin:0;background:#0B0C10}
+a{color:#E9EAEE}a:hover{color:#FFFFFF}
+a:focus-visible,summary:focus-visible{outline:2px solid #5CC8FF;outline-offset:2px;border-radius:4px}
+.nav a{color:#9FA3AD;text-decoration:none;white-space:nowrap}.nav a:hover,.nav a[aria-current="page"]{color:#E9EAEE}
+.foot a{color:#9FA3AD;text-decoration:none}.foot a:hover,.foot a[aria-current="page"]{color:#E9EAEE}
+.btn-primary:hover{background:#FFFFFF;color:#0B0C10}
+.btn-ghost:hover{background:#1E2025;color:#E9EAEE}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+details[open] .chev{transform:rotate(180deg)}
+.legal h2{margin:48px 0 12px;font-size:20px;font-weight:600;letter-spacing:-0.01em;color:#E9EAEE}
+.legal p{margin:0 0 16px}
+.legal ul{margin:0 0 16px;padding-left:20px;display:flex;flex-direction:column;gap:12px}
+.legal strong{color:#E9EAEE;font-weight:600}
+@media (max-width: 720px){.nav{order:3;width:100%;overflow-x:auto;gap:4px 16px !important;font-size:13px !important;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}}
+.live-on{opacity:0}
+@keyframes copy-out{to{opacity:0;transform:translateY(-48px)}}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+@keyframes fade-out{from{opacity:1}to{opacity:0}}
+@keyframes pro-meter{0%{transform:scaleX(.42)}20%{transform:scaleX(.68)}40%{transform:scaleX(.5)}60%{transform:scaleX(.74)}80%{transform:scaleX(.46)}100%{transform:scaleX(.42)}}
+@keyframes drift{0%{transform:translateY(-4%) scale(.9)}45%{transform:translateY(5.5%) scale(1.04)}100%{transform:translateY(29%) scale(1.04)}}
+@keyframes glow-drift{0%{opacity:.25;transform:translateY(-3%)}45%{opacity:1;transform:translateY(4%)}100%{opacity:1;transform:translateY(21%)}}
+@keyframes lift-shadow{0%{opacity:.2}45%{opacity:1}100%{opacity:1}}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .win-track{view-timeline:--win block}
+    .win{animation:drift linear both;animation-timeline:--win;animation-range:cover 0% cover 100%;will-change:transform}
+    .win-shadow,.halo{animation:lift-shadow linear both;animation-timeline:--win;animation-range:cover 0% cover 100%}
+    .glow{animation:glow-drift linear both;animation-timeline:--win;animation-range:cover 0% cover 100%}
+    .hero-copy{animation:copy-out linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+  }
 }
-@keyframes king{0%,30%{transform:translateX(0)}50%,92%{transform:translateX(120px)}100%{transform:translateX(0)}}
-@keyframes rook{0%,40%{transform:translateX(0)}60%,92%{transform:translateX(-120px)}100%{transform:translateX(0)}}
-@keyframes fade{0%,25%{opacity:.9}45%,100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.k{transform:translateX(120px)}.r{transform:translateX(-120px)}.arw{opacity:0}}
-@media(max-width:900px){.hero,.split{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.plans{grid-template-columns:minmax(0,1fr)}.links{margin-left:0;width:100%}nav .btn{display:none}}
 </style>
 </head>
 <body>
-<nav class="wrap" aria-label="Main">
-  <a class="logo" href="#top" aria-label="Castled home">
-    <svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="7" fill="#8f6240"/><path d="M8 23h14v-2.5l-1.6-1.2V13l1.8-1.6V7.5h-3v2h-2.2v-2h-4v2H10.8v-2h-3v3.9l1.8 1.6v6.3L8 20.5z" fill="#f3e6cf"/><circle cx="23.5" cy="6.5" r="3" fill="#d62839"/></svg>
-    Castled
-  </a>
-  <div class="links">
-    <a href="#how">How it works</a>
-    <a href="#fair">Fair play</a>
-    <a href="#faq">FAQ</a>
-    <a class="btn" href="mailto:lukevideo500@gmail.com?subject=Castled%20early%20access">Get early access</a>
-  </div>
-</nav>
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #0B0C10; color: #E9EAEE; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.5">
 
-<header class="band" id="top">
-  <div class="wrap hero">
-    <div>
-      <h1>Stream your chess in three clicks.</h1>
-      <p class="lede">Castled is a free desktop app for Mac and Windows. Open it, connect your accounts, press Go Live. It finds your Chess.com board, adds your webcam and a live rating panel, and sends it all to Twitch. No OBS, no scenes, no stream keys.</p>
-      <div class="cta">
-        <a class="btn" href="mailto:lukevideo500@gmail.com?subject=Castled%20early%20access">Get early access</a>
-        <span class="small">or email lukevideo500@gmail.com</span>
+  <header style="width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px">
+    <a href="index.html" style="display: flex; align-items: center; gap: 10px; color: #E9EAEE; text-decoration: none; font-family: 'IBM Plex Sans', Inter, system-ui, sans-serif; font-size: 17px; font-weight: 600; letter-spacing: -0.01em">
+      <svg viewBox="0 0 64 64" width="22" height="22" aria-hidden="true"><path d="M8 20V8H20M44 8H56V20M56 44V56H44M20 56H8V44" fill="none" stroke="#E9EAEE" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path><g fill="#E9EAEE"><rect x="19" y="19" width="8" height="8" rx="1"></rect><rect x="37" y="19" width="8" height="8" rx="1"></rect><rect x="19" y="37" width="8" height="8" rx="1"></rect><rect x="37" y="37" width="8" height="8" rx="1"></rect></g><g fill="#3A3F4B"><rect x="28" y="19" width="8" height="8" rx="1"></rect><rect x="19" y="28" width="8" height="8" rx="1"></rect><rect x="37" y="28" width="8" height="8" rx="1"></rect><rect x="28" y="37" width="8" height="8" rx="1"></rect></g><rect x="28" y="28" width="8" height="8" rx="1" fill="#FF5A36"></rect></svg>
+      Castled
+    </a>
+    <nav aria-label="Main" class="nav" style="display: flex; align-items: center; gap: 4px 28px; font-size: 14px">
+      <a href="how-it-works.html">How it works</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+    <a href="early-access.html" class="btn-primary" style="height: 36px; display: flex; align-items: center; padding: 0 16px; border-radius: 8px; background: #E9EAEE; color: #0B0C10; font-size: 14px; font-weight: 600; text-decoration: none">Get early access</a>
+  </header>
+
+  <main style="flex: 1; width: 100%; overflow-x: clip">
+    <section style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 80px 24px calc(80px + min(15vw, 200px)); display: flex; flex-direction: column; align-items: center; text-align: center">
+      <div class="hero-copy" style="display: flex; flex-direction: column; align-items: center">
+        <p style="margin: 0 0 24px; height: 28px; display: inline-flex; align-items: center; gap: 8px; padding: 0 12px; border-radius: 999px; box-shadow: inset 0 0 0 1px #24262C; font-size: 13px; color: #9FA3AD"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: #FF5A36"></span>Closed beta, early 2027</p>
+        <h1 style="margin: 0; max-width: 820px; font-size: clamp(40px, 6vw, 68px); font-weight: 600; line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance">Stream your chess in three clicks.</h1>
+        <p style="margin: 24px 0 0; max-width: 560px; font-size: 18px; line-height: 1.55; color: #9FA3AD; text-wrap: pretty">Your board, camera and stats, live on Twitch or YouTube.<br>Free for Mac and Windows.</p>
+        <div style="margin-top: 36px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px">
+          <a href="early-access.html" class="btn-primary" style="height: 44px; min-width: 176px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 0 20px; border-radius: 8px; background: #E9EAEE; color: #0B0C10; font-size: 15px; font-weight: 600; text-decoration: none">Get early access</a>
+          <a href="how-it-works.html" class="btn-ghost" style="height: 44px; min-width: 176px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 0 20px; border-radius: 8px; box-shadow: inset 0 0 0 1px #2A2C33; color: #E9EAEE; font-size: 15px; font-weight: 500; text-decoration: none">See how it works</a>
+        </div>
       </div>
-      <p class="small" style="margin-top:14px">In development. Closed beta planned for early 2027.</p>
+      <div class="win-track" style="position: relative; width: 100%; margin-top: 64px">
+        <div class="stage" aria-hidden="true" style="position: absolute; left: -24px; right: -24px; top: -120px; bottom: -120px; background-image: radial-gradient(circle, #2E323B 1.1px, transparent 1.7px); background-size: 22px 22px; pointer-events: none; -webkit-mask-image: radial-gradient(ellipse 72% 62% at 50% 50%, #000 30%, transparent 78%); mask-image: radial-gradient(ellipse 72% 62% at 50% 50%, #000 30%, transparent 78%)"></div>
+        <div class="glow" aria-hidden="true" style="position: absolute; left: -14%; right: -14%; top: -6%; bottom: -30%; pointer-events: none; filter: blur(70px); background: radial-gradient(closest-side, rgba(92,200,255,0.55), rgba(92,200,255,0.10) 60%, rgba(92,200,255,0))"></div>
+          <div class="win" style="position: relative; z-index: 1; padding: 1px; border-radius: 13px">
+<div class="win-shadow" aria-hidden="true" style="position: absolute; inset: 0; border-radius: 13px; box-shadow: 0 80px 160px -30px rgba(0,0,0,1), 0 30px 70px -20px rgba(0,0,0,0.85); pointer-events: none"></div>
+<div class="win-edge" aria-hidden="true" style="position: absolute; inset: 0; border-radius: 13px; background: linear-gradient(180deg, #5E6470 0%, #2E3139 32%, #1E2026 100%); pointer-events: none"></div>
+<div class="live-off" aria-hidden="true" style="position: absolute; inset: 0; border-radius: 13px; pointer-events: none"><div class="halo" style="position: absolute; inset: 0; border-radius: 13px; box-shadow: 0 0 160px 8px rgba(92,200,255,0.24), 0 0 48px 0 rgba(92,200,255,0.14)"></div></div>
+<div class="live-on" aria-hidden="true" style="position: absolute; inset: 0; border-radius: 13px; box-shadow: 0 0 160px 8px rgba(255,90,54,0.30), 0 0 48px 0 rgba(255,90,54,0.16); pointer-events: none"></div>
+<div role="img" aria-label="The Castled studio window: stream controls, a preview of a chess board with a webcam and today's results, scenes, and live chat" class="shot" style="position: relative; z-index: 1; width: 100%; aspect-ratio: 16 / 10; container-type: inline-size; overflow: hidden; border-radius: 12px; background: #111218; text-align: left; pointer-events: none; user-select: none; -webkit-user-select: none">
+<div style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; background: #111218; color: #E9EAEE; font-family: Inter, system-ui, sans-serif; font-size: 1.0156cqw; line-height: 1.4">
+
+  <div style="height: 3.75cqw; flex-shrink: 0; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 1.25cqw; padding: 0 0.7812cqw 0 1.25cqw; background: #141519; border-bottom: 0.0781cqw solid #24262C">
+    <span style="display: flex; align-items: center; gap: 0.625cqw; font-family: 'IBM Plex Sans', Inter, system-ui, sans-serif; font-size: 1.0938cqw; font-weight: 600; letter-spacing: -0.01em"><svg viewBox="0 0 64 64" aria-hidden="true" style="width: 1.4062cqw; height: 1.4062cqw"><path d="M8 20V8H20M44 8H56V20M56 44V56H44M20 56H8V44" fill="none" stroke="#E9EAEE" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path><g fill="#E9EAEE"><rect x="19" y="19" width="8" height="8" rx="1"></rect><rect x="37" y="19" width="8" height="8" rx="1"></rect><rect x="19" y="37" width="8" height="8" rx="1"></rect><rect x="37" y="37" width="8" height="8" rx="1"></rect></g><g fill="#3A3F4B"><rect x="28" y="19" width="8" height="8" rx="1"></rect><rect x="19" y="28" width="8" height="8" rx="1"></rect><rect x="37" y="28" width="8" height="8" rx="1"></rect><rect x="28" y="37" width="8" height="8" rx="1"></rect></g><rect x="28" y="28" width="8" height="8" rx="1" fill="#5B606B"></rect></svg>Castled</span>
+    <div style="display: flex; align-items: center; gap: 0.1562cqw; min-width: 0">
+      <span style="height: 2.5cqw; display: flex; align-items: center; gap: 0.625cqw; padding: 0 0.625cqw 0 0.3906cqw; border: 0; border-radius: 0.4688cqw; background: transparent; color: #C9CCD3; font-size: 0.9375cqw">
+        <span aria-hidden="true" style="width: 1.7188cqw; height: 1.7188cqw; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #2A2C33; color: #E9EAEE; font-size: 0.8594cqw; font-weight: 600">Y</span>
+        YourChannel
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 0.9375cqw; height: 0.9375cqw"><path d="M4 6l4 4 4-4"></path></svg>
+      </span>
+      <span style="width: 2.5cqw; height: 2.5cqw; display: flex; align-items: center; justify-content: center; border-radius: 0.4688cqw; color: #9FA3AD">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" style="width: 1.25cqw; height: 1.25cqw"><path d="M4 7h10"></path><path d="M18 7h2"></path><path d="M4 17h4"></path><path d="M12 17h8"></path><circle cx="16" cy="7" r="2"></circle><circle cx="10" cy="17" r="2"></circle></svg>
+      </span>
     </div>
-    <div>
-      <div class="fig">
-        <svg viewBox="0 0 960 540" role="img" aria-label="A stream made with Castled: a chess board where white is castling, a webcam panel with a LIVE badge, and a panel showing the player's rating and session score">
-          <defs>
-            <linearGradient id="cam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3528"/><stop offset="1" stop-color="#2a1d15"/></linearGradient>
-            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1b130e"/><stop offset="1" stop-color="#2b1e16"/></linearGradient>
-            <marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#d62839"/></marker>
-          </defs>
-          <rect width="960" height="540" fill="url(#bg)"/>
-          <g id="board"></g>
-          <g id="pieces" font-family="'DejaVu Sans','Segoe UI Symbol','Apple Symbols',sans-serif" font-size="46" text-anchor="middle"></g>
-          <path class="arw" d="M326 482 H 410" stroke="#d62839" stroke-width="8" stroke-linecap="round" fill="none" marker-end="url(#ah)" opacity=".9"/>
-          <rect x="540" y="30" width="390" height="262" rx="14" fill="url(#cam)"/>
-          <circle cx="735" cy="150" r="48" fill="#6e5241"/>
-          <path d="M640 292c6-60 46-88 95-88s89 28 95 88z" fill="#5a4234"/>
-          <rect x="556" y="46" width="66" height="28" rx="6" fill="#d62839"/>
-          <text x="589" y="66" fill="#fff" font-family="Archivo,sans-serif" font-weight="800" font-size="15" text-anchor="middle">LIVE</text>
-          <text x="632" y="66" fill="#f3e6cf" font-family="Archivo,sans-serif" font-size="15">42:17</text>
-          <rect x="540" y="310" width="390" height="200" rx="14" fill="#2f2219" stroke="#47342a"/>
-          <circle cx="582" cy="352" r="24" fill="#8f6240"/>
-          <text x="582" y="360" fill="#f3e6cf" font-family="Archivo,sans-serif" font-weight="800" font-size="22" text-anchor="middle">L</text>
-          <text x="620" y="348" fill="#f3e6cf" font-family="Archivo,sans-serif" font-weight="700" font-size="22">Lu_k4</text>
-          <text x="620" y="372" fill="#c2ad92" font-family="Archivo,sans-serif" font-size="16">Rapid 1,150</text>
-          <g font-family="Archivo,sans-serif" text-anchor="middle">
-            <rect x="558" y="398" width="104" height="58" rx="10" fill="#3b2b21"/><text x="610" y="426" fill="#f3e6cf" font-size="24" font-weight="800">3</text><text x="610" y="446" fill="#c2ad92" font-size="13">Wins</text>
-            <rect x="672" y="398" width="104" height="58" rx="10" fill="#3b2b21"/><text x="724" y="426" fill="#f3e6cf" font-size="24" font-weight="800">1</text><text x="724" y="446" fill="#c2ad92" font-size="13">Losses</text>
-            <rect x="786" y="398" width="126" height="58" rx="10" fill="#3b2b21"/><text x="849" y="426" fill="#f3e6cf" font-size="24" font-weight="800">0</text><text x="849" y="446" fill="#c2ad92" font-size="13">Draws</text>
-          </g>
-          <text x="558" y="490" fill="#7fd18a" font-family="Archivo,sans-serif" font-weight="700" font-size="17">+18 today</text>
-          <rect x="826" y="472" width="86" height="26" rx="13" fill="#47342a"/>
-          <text x="869" y="490" fill="#f3e6cf" font-family="Archivo,sans-serif" font-size="13" text-anchor="middle">Delay 15s</text>
-        </svg>
+  </div>
+
+  <div style="flex: 1; min-height: 0; display: flex">
+    <div style="width: 21.875cqw; flex-shrink: 0; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; background: #141519; border-right: 0.0781cqw solid #24262C">
+      <div style="display: flex; flex-direction: column; gap: 0.7812cqw; padding: 1.0938cqw 1.25cqw 1.25cqw; border-bottom: 0.0781cqw solid #24262C">
+        <div style="margin: 0; font-size: 0.9375cqw; font-weight: 600">Source</div>
+        <div style="display: grid; grid-template-columns: 4.0625cqw minmax(0, 1fr); align-items: center; gap: 0.625cqw 0.7812cqw">
+          <span style="font-size: 0.9375cqw; color: #9FA3AD">Window</span>
+          <span style="width: 100%; min-width: 0; height: 2.1875cqw; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 0.4688cqw; padding: 0 0.4688cqw 0 0.625cqw; border: 0; border-radius: 0.4688cqw; background: #1E2025; box-shadow: inset 0 0 0 0.0781cqw #2A2C33; color: #E9EAEE; font-size: 0.9375cqw; text-align: left; text-decoration: none">
+            <span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">Live game — Google Chrome</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="#9FA3AD" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 0.9375cqw; height: 0.9375cqw; flex-shrink: 0"><path d="M5 6.5l3-3 3 3"></path><path d="M5 9.5l3 3 3-3"></path></svg>
+          </span>
+          <span style="font-size: 0.9375cqw; color: #9FA3AD">Board</span>
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.625cqw; min-width: 0">
+            <span style="display: flex; align-items: center; gap: 0.4688cqw; font-size: 0.9375cqw"><span style="width: 0.4688cqw; height: 0.4688cqw; border-radius: 50%; background: #5CC8FF"></span>Found</span>
+            <span style="display: flex; align-items: center; justify-content: center; height: 1.875cqw; padding: 0 0.625cqw; border: 0; border-radius: 0.3906cqw; background: #24262C; color: #E9EAEE; font-size: 0.9375cqw">Adjust</span>
+          </div>
+        </div>
       </div>
-      <p class="cap">Sample stream preview. Your board, your camera, your numbers.</p>
+      <div style="display: flex; flex-direction: column; gap: 0.7812cqw; padding: 1.0938cqw 1.25cqw 1.25cqw; border-bottom: 0.0781cqw solid #24262C">
+        <div style="margin: 0; font-size: 0.9375cqw; font-weight: 600">Output</div>
+        <div style="display: grid; grid-template-columns: 4.0625cqw minmax(0, 1fr); align-items: center; gap: 0.625cqw 0.7812cqw">
+          <span style="font-size: 0.9375cqw; color: #9FA3AD">Size</span>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.1562cqw; padding: 0.1562cqw; border-radius: 0.5469cqw; background: #0B0C10; box-shadow: inset 0 0 0 0.0781cqw #24262C">
+            
+              <span style="display: flex; align-items: center; justify-content: center; height: 1.875cqw; padding: 0; border: 0; border-radius: 0.3906cqw; font-size: 0.9375cqw; font-weight: 500; font-variant-numeric: tabular-nums; background: transparent; color: #9FA3AD">720p</span>
+            
+              <span style="display: flex; align-items: center; justify-content: center; height: 1.875cqw; padding: 0; border: 0; border-radius: 0.3906cqw; font-size: 0.9375cqw; font-weight: 500; font-variant-numeric: tabular-nums; background: #34373F; color: #E9EAEE">1080p</span>
+            
+          </div>
+          <span style="font-size: 0.9375cqw; color: #9FA3AD">Frames</span>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.1562cqw; padding: 0.1562cqw; border-radius: 0.5469cqw; background: #0B0C10; box-shadow: inset 0 0 0 0.0781cqw #24262C">
+            
+              <span style="display: flex; align-items: center; justify-content: center; height: 1.875cqw; padding: 0; border: 0; border-radius: 0.3906cqw; font-size: 0.9375cqw; font-weight: 500; font-variant-numeric: tabular-nums; background: transparent; color: #9FA3AD">30 fps</span>
+            
+              <span style="display: flex; align-items: center; justify-content: center; height: 1.875cqw; padding: 0; border: 0; border-radius: 0.3906cqw; font-size: 0.9375cqw; font-weight: 500; font-variant-numeric: tabular-nums; background: #34373F; color: #E9EAEE">60 fps</span>
+            
+          </div>
+          <span style="font-size: 0.9375cqw; color: #9FA3AD">Bitrate</span>
+          <span style="width: 100%; min-width: 0; height: 2.1875cqw; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 0.4688cqw; padding: 0 0.4688cqw 0 0.625cqw; border: 0; border-radius: 0.4688cqw; background: #1E2025; box-shadow: inset 0 0 0 0.0781cqw #2A2C33; color: #E9EAEE; font-size: 0.9375cqw; text-align: left; text-decoration: none">
+            <span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums">6,000 kbps</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="#9FA3AD" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 0.9375cqw; height: 0.9375cqw; flex-shrink: 0"><path d="M5 6.5l3-3 3 3"></path><path d="M5 9.5l3 3 3-3"></path></svg>
+          </span>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 0.7812cqw; padding: 1.0938cqw 1.25cqw 1.25cqw; border-bottom: 0.0781cqw solid #24262C">
+        <div style="margin: 0; font-size: 0.9375cqw; font-weight: 600">Camera</div>
+        <div style="display: grid; grid-template-columns: 4.0625cqw minmax(0, 1fr); align-items: center; gap: 0.625cqw 0.7812cqw">
+          <span style="font-size: 0.9375cqw; color: #9FA3AD">Device</span>
+          <span style="width: 100%; min-width: 0; height: 2.1875cqw; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 0.4688cqw; padding: 0 0.4688cqw 0 0.625cqw; border: 0; border-radius: 0.4688cqw; background: #1E2025; box-shadow: inset 0 0 0 0.0781cqw #2A2C33; color: #E9EAEE; font-size: 0.9375cqw; text-align: left; text-decoration: none">
+            <span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">FaceTime HD Camera</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="#9FA3AD" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 0.9375cqw; height: 0.9375cqw; flex-shrink: 0"><path d="M5 6.5l3-3 3 3"></path><path d="M5 9.5l3 3 3-3"></path></svg>
+          </span>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 0.7812cqw; padding: 1.0938cqw 1.25cqw 1.25cqw; border-bottom: 0.0781cqw solid #24262C">
+        <div style="margin: 0; font-size: 0.9375cqw; font-weight: 600">Audio</div>
+        <div style="display: grid; grid-template-columns: 4.0625cqw minmax(0, 1fr); align-items: center; gap: 0.625cqw 0.7812cqw">
+          <span style="font-size: 0.9375cqw; color: #9FA3AD">Mic</span>
+          <span style="width: 100%; min-width: 0; height: 2.1875cqw; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 0.4688cqw; padding: 0 0.4688cqw 0 0.625cqw; border: 0; border-radius: 0.4688cqw; background: #1E2025; box-shadow: inset 0 0 0 0.0781cqw #2A2C33; color: #E9EAEE; font-size: 0.9375cqw; text-align: left; text-decoration: none">
+            <span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">MacBook Pro Microphone</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="#9FA3AD" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 0.9375cqw; height: 0.9375cqw; flex-shrink: 0"><path d="M5 6.5l3-3 3 3"></path><path d="M5 9.5l3 3 3-3"></path></svg>
+          </span>
+          <span aria-hidden="true"></span>
+          <div style="display: flex; align-items: center; gap: 0.625cqw; min-width: 0">
+            <span style="width: 1.875cqw; height: 1.875cqw; flex-shrink: 0; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 0.3906cqw; background: #24262C; color: #E9EAEE">
+              
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 1.0938cqw; height: 1.0938cqw"><rect x="9" y="3" width="6" height="11" rx="3"></rect><path d="M5 11a7 7 0 0 0 14 0"></path><path d="M12 18v3"></path></svg>
+              
+              
+            </span>
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.3125cqw">
+              <div aria-hidden="true" style="height: 0.3125cqw; border-radius: 0.1562cqw; overflow: hidden; background: #1E2025">
+                <div style="width: 80%; height: 100%">
+                  <div style="width: 100%; height: 100%; border-radius: 0.1562cqw; background: #5CC8FF; transform-origin: left center; transform: scaleX(0.5); animation: pro-meter 1.3s ease-in-out infinite"></div>
+                </div>
+              </div>
+              <span style="position: relative; display: block; flex: 1; min-width: 0; height: 1.0938cqw"><span style="position: absolute; left: 0; right: 0; top: 0.3906cqw; height: 0.3125cqw; border-radius: 0.1562cqw; background: #3A3D45"></span><span style="position: absolute; left: 0; width: 80%; top: 0.3906cqw; height: 0.3125cqw; border-radius: 0.1562cqw; background: #C9CCD3"></span><span style="position: absolute; left: calc(80% - 0.4688cqw); top: 0.0781cqw; width: 0.9375cqw; height: 0.9375cqw; border-radius: 50%; background: #C9CCD3"></span></span>
+            </div>
+            <span style="display: flex; align-items: center; justify-content: center; height: 1.875cqw; flex-shrink: 0; padding: 0 0.625cqw; border: 0; border-radius: 0.3906cqw; font-size: 0.9375cqw; font-weight: 500; background: #24262C; color: #E9EAEE">Test</span>
+          </div>
+          <span style="font-size: 0.9375cqw; color: #9FA3AD">Game</span>
+          <div style="display: flex; align-items: center; gap: 0.625cqw; min-width: 0">
+            <span style="width: 2.3438cqw; height: 1.4062cqw; flex-shrink: 0; box-sizing: border-box; border: 0; border-radius: 78.0469cqw; padding: 0.1562cqw; display: flex; background: #5CC8FF; justify-content: flex-end"><span style="width: 1.0938cqw; height: 1.0938cqw; border-radius: 50%; background: #0B0C10"></span></span>
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.3125cqw">
+              <div aria-hidden="true" style="height: 0.3125cqw; border-radius: 0.1562cqw; overflow: hidden; background: #1E2025">
+                <div style="width: 60%; height: 100%">
+                  <div style="width: 100%; height: 100%; border-radius: 0.1562cqw; background: #5CC8FF; transform-origin: left center; transform: scaleX(0.4); animation: pro-meter 1.9s ease-in-out -0.7s infinite"></div>
+                </div>
+              </div>
+              <span style="position: relative; display: block; flex: 1; min-width: 0; height: 1.0938cqw"><span style="position: absolute; left: 0; right: 0; top: 0.3906cqw; height: 0.3125cqw; border-radius: 0.1562cqw; background: #3A3D45"></span><span style="position: absolute; left: 0; width: 60%; top: 0.3906cqw; height: 0.3125cqw; border-radius: 0.1562cqw; background: #C9CCD3"></span><span style="position: absolute; left: calc(60% - 0.4688cqw); top: 0.0781cqw; width: 0.9375cqw; height: 0.9375cqw; border-radius: 50%; background: #C9CCD3"></span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 0.7812cqw; padding: 1.0938cqw 1.25cqw 1.25cqw; border-bottom: 0.0781cqw solid #24262C">
+        <div style="margin: 0; font-size: 0.9375cqw; font-weight: 600">Overlay</div>
+        <div style="display: grid; grid-template-columns: 4.0625cqw minmax(0, 1fr); align-items: center; gap: 0.625cqw 0.7812cqw">
+          <span style="font-size: 0.9375cqw; color: #9FA3AD">Stats</span>
+          <div style="display: flex; align-items: center"><span style="width: 2.3438cqw; height: 1.4062cqw; flex-shrink: 0; box-sizing: border-box; border: 0; border-radius: 78.0469cqw; padding: 0.1562cqw; display: flex; background: #5CC8FF; justify-content: flex-end"><span style="width: 1.0938cqw; height: 1.0938cqw; border-radius: 50%; background: #0B0C10"></span></span></div>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 0.7812cqw; padding: 1.0938cqw 1.25cqw 1.25cqw; border-bottom: 0.0781cqw solid #24262C">
+        <div style="margin: 0; font-size: 0.9375cqw; font-weight: 600">Stream</div>
+        <div style="display: grid; grid-template-columns: 4.0625cqw minmax(0, 1fr); align-items: center; gap: 0.625cqw 0.7812cqw">
+          <span style="font-size: 0.9375cqw; color: #9FA3AD">Title</span>
+          <span style="width: 100%; min-width: 0; height: 2.1875cqw; box-sizing: border-box; padding: 0 0.625cqw; border: 0; border-radius: 0.4688cqw; background: #1E2025; box-shadow: inset 0 0 0 0.0781cqw #2A2C33; color: #E9EAEE; font-size: 0.9375cqw; display: flex; align-items: center; overflow: hidden; white-space: nowrap">Blitz grind, come say hi</span>
+          <span style="font-size: 0.9375cqw; color: #9FA3AD">Category</span>
+          <span style="font-size: 0.9375cqw">Chess</span>
+          <span style="font-size: 0.9375cqw; color: #9FA3AD">Delay</span>
+          <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.1562cqw; padding: 0.1562cqw; border-radius: 0.5469cqw; background: #0B0C10; box-shadow: inset 0 0 0 0.0781cqw #24262C">
+            
+              <span style="display: flex; align-items: center; justify-content: center; height: 1.875cqw; padding: 0; border: 0; border-radius: 0.3906cqw; font-size: 0.9375cqw; font-weight: 500; font-variant-numeric: tabular-nums; background: transparent; color: #9FA3AD">Off</span>
+            
+              <span style="display: flex; align-items: center; justify-content: center; height: 1.875cqw; padding: 0; border: 0; border-radius: 0.3906cqw; font-size: 0.9375cqw; font-weight: 500; font-variant-numeric: tabular-nums; background: transparent; color: #9FA3AD">15 s</span>
+            
+              <span style="display: flex; align-items: center; justify-content: center; height: 1.875cqw; padding: 0; border: 0; border-radius: 0.3906cqw; font-size: 0.9375cqw; font-weight: 500; font-variant-numeric: tabular-nums; background: #34373F; color: #E9EAEE">30 s</span>
+            
+              <span style="display: flex; align-items: center; justify-content: center; height: 1.875cqw; padding: 0; border: 0; border-radius: 0.3906cqw; font-size: 0.9375cqw; font-weight: 500; font-variant-numeric: tabular-nums; background: transparent; color: #9FA3AD">60 s</span>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="flex: 1; min-width: 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; gap: 1.5625cqw; padding: 1.5625cqw 1.875cqw">
+      <div style="position: relative; width: 100%; aspect-ratio: 16 / 9; container-type: inline-size; overflow: hidden; border-radius: 0.3125cqw; background: #0E0F13; box-shadow: 0 0 0 0.0781cqw #24262C">
+        <div style="position: absolute; left: 4.17%; top: 7.41%; width: 47.92%; aspect-ratio: 1 / 1; z-index: auto; border-radius: 0.4cqw; overflow: hidden">
+          <img src="assets/board.png" alt="" style="display: block; width: 100%; height: 100%">
+        </div>
+        <div style="position: absolute; left: 56.25%; top: 7.41%; width: 39.58%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 0.6cqw; background: linear-gradient(180deg, #24262D 0%, #16171B 100%)">
+          <svg viewBox="0 0 160 90" width="100%" height="100%" aria-hidden="true" preserveAspectRatio="xMidYMax meet"><circle cx="80" cy="40" r="16" fill="#30333B"></circle><path d="M44 90c3-20 18-30 36-30s33 10 36 30z" fill="#30333B"></path></svg>
+          <div style="position: absolute; left: 3%; bottom: 5%; padding: 0.35cqw 0.7cqw; border-radius: 0.3cqw; background: rgba(11,12,16,0.85); font-size: 0.95cqw; font-weight: 600">YourChannel</div>
+        </div>
+        
+          <div style="position: absolute; left: 56.25%; top: 50.65%; bottom: 7.41%; width: 39.58%; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 1.4cqw; padding: 2cqw; border-radius: 0.6cqw; background: #15161A">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; font-size: 1.1cqw">
+              <span style="font-weight: 600">Today</span>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1cqw">
+              <div style="display: flex; flex-direction: column; gap: 0.4cqw"><span style="font-size: 4.4cqw; font-weight: 700; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">5</span><span style="font-size: 1cqw; color: #9FA3AD">Wins</span></div>
+              <div style="display: flex; flex-direction: column; gap: 0.4cqw"><span style="font-size: 4.4cqw; font-weight: 700; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">2</span><span style="font-size: 1cqw; color: #9FA3AD">Losses</span></div>
+              <div style="display: flex; flex-direction: column; gap: 0.4cqw"><span style="font-size: 4.4cqw; font-weight: 700; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums">1</span><span style="font-size: 1cqw; color: #9FA3AD">Draws</span></div>
+            </div>
+            
+              <div style="display: flex; flex-direction: column; border-top: 0.08cqw solid #2A2C33; font-size: 1.15cqw; font-variant-numeric: tabular-nums">
+                <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0.8cqw 0; border-bottom: 0.08cqw solid #2A2C33"><span style="color: #9FA3AD">Blitz</span><span style="font-weight: 600">1,482 <span style="color: #5CC8FF">+24</span></span></div>
+                <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 0.8cqw 0 0"><span style="color: #9FA3AD">Rapid</span><span style="font-weight: 600">1,610 <span style="color: #F2B544">−8</span></span></div>
+              </div>
+            
+          </div>
+        
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 0.7812cqw">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.9375cqw">
+          <div style="margin: 0; font-size: 0.9375cqw; font-weight: 600">Scenes</div>
+          <div style="position: relative">
+            <span style="display: flex; align-items: center; justify-content: center; height: 2.0312cqw; padding: 0 0.625cqw; border: 0; border-radius: 0.4688cqw; background: transparent; color: #9FA3AD; font-size: 0.9375cqw; white-space: nowrap">Reset scenes</span>
+            
+              
+            
+            
+          </div>
+        </div>
+        <div style="display: flex; gap: 0.9375cqw; overflow-x: auto; padding: 0.1562cqw">
+          
+            <span style="flex: 0 0 10.9375cqw; display: flex; flex-direction: column; gap: 0.4688cqw; padding: 0; border: 0; background: transparent; color: #E9EAEE; font-size: 0.9375cqw; font-weight: 500; text-align: left">
+              <span style="position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 0.4688cqw; background: #0E0F13; box-shadow: 0 0 0 0.1562cqw #5CC8FF">
+                <img src="assets/board.png" alt="" style="position: absolute; left: 4.17%; top: 7.41%; width: 47.92%; aspect-ratio: 1 / 1; z-index: auto; display: block; border-radius: 0.1562cqw">
+                <span style="position: absolute; left: 56.25%; top: 7.41%; width: 39.58%; aspect-ratio: 16 / 9; border-radius: 0.1562cqw; background: #2A2D35"></span>
+                <span style="position: absolute; display: block; left: 56.25%; top: 50.65%; bottom: 7.41%; width: 39.58%; height: auto; border-radius: 0.1562cqw; background: #1C1E24"></span>
+              </span>
+              Board + Cam
+            </span>
+          
+            <span style="flex: 0 0 10.9375cqw; display: flex; flex-direction: column; gap: 0.4688cqw; padding: 0; border: 0; background: transparent; color: #9FA3AD; font-size: 0.9375cqw; font-weight: 500; text-align: left">
+              <span style="position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 0.4688cqw; background: #0E0F13; box-shadow: 0 0 0 0.0781cqw #2A2C33">
+                <img src="assets/board.png" alt="" style="position: absolute; left: 23.96%; top: 3.7%; width: 52.08%; aspect-ratio: 1 / 1; z-index: auto; display: block; border-radius: 0.1562cqw">
+                <span style="position: absolute; left: 77.08%; top: 75.46%; width: 20.83%; aspect-ratio: 16 / 9; border-radius: 0.1562cqw; background: #2A2D35"></span>
+                <span style="position: absolute; display: block; left: 2.08%; top: auto; bottom: 3.7%; width: 19.79%; height: 26%; border-radius: 0.1562cqw; background: #1C1E24"></span>
+              </span>
+              Board Focus
+            </span>
+          
+            <span style="flex: 0 0 10.9375cqw; display: flex; flex-direction: column; gap: 0.4688cqw; padding: 0; border: 0; background: transparent; color: #9FA3AD; font-size: 0.9375cqw; font-weight: 500; text-align: left">
+              <span style="position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 0.4688cqw; background: #0E0F13; box-shadow: 0 0 0 0.0781cqw #2A2C33">
+                <img src="assets/board.png" alt="" style="position: absolute; left: 79.17%; top: 61.11%; width: 18.75%; aspect-ratio: 1 / 1; z-index: 3; display: block; border-radius: 0.1562cqw">
+                <span style="position: absolute; left: 12.5%; top: 12.5%; width: 75%; aspect-ratio: 16 / 9; border-radius: 0.1562cqw; background: #2A2D35"></span>
+                <span style="position: absolute; display: none; left: 0; top: 0; bottom: auto; width: 0; height: 0; border-radius: 0.1562cqw; background: #1C1E24"></span>
+              </span>
+              Big Cam
+            </span>
+          
+          <span style="flex: 0 0 10.9375cqw; display: flex; flex-direction: column; gap: 0.4688cqw; color: #9FA3AD; font-size: 0.9375cqw; font-weight: 500; text-decoration: none">
+            <span style="width: 100%; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; border-radius: 0.4688cqw; background: #141519; box-shadow: inset 0 0 0 0.0781cqw #2A2C33">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" style="width: 1.4062cqw; height: 1.4062cqw"><path d="M8 3v10M3 8h10"></path></svg>
+            </span>
+            New scene
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div style="width: 23.4375cqw; flex-shrink: 0; box-sizing: border-box; display: flex; flex-direction: column; min-height: 0; background: #141519; border-left: 0.0781cqw solid #24262C">
+      <div style="height: 3.4375cqw; flex-shrink: 0; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 0.625cqw; padding: 0 0.625cqw 0 1.25cqw; border-bottom: 0.0781cqw solid #24262C">
+        <div style="margin: 0; font-size: 0.9375cqw; font-weight: 600">Chat</div>
+        <div style="display: flex; align-items: center; gap: 0.625cqw">
+          <span style="height: 1.7188cqw; display: flex; align-items: center; padding: 0 0.625cqw; border-radius: 78.0469cqw; background: #1E2025; font-size: 0.8594cqw; color: #9FA3AD">Twitch</span>
+          <span style="width: 2.1875cqw; height: 2.1875cqw; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 0.4688cqw; background: transparent; color: #9FA3AD">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 1.0938cqw; height: 1.0938cqw"><path d="M14 4h6v6"></path><path d="M20 4l-8 8"></path><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg>
+          </span>
+        </div>
+      </div>
+      <div style="flex: 1; min-height: 0; overflow: hidden; list-style: none; margin: 0; padding: 0.9375cqw 1.25cqw; display: flex; flex-direction: column; gap: 0.7031cqw; font-size: 1.0156cqw; line-height: 1.45">
+        
+          <div style="margin-top: auto; overflow-wrap: anywhere"><span style="font-weight: 600; color: #F2B544">knightowl</span><span style="color: #7E828C">: </span><span style="color: #D6D8DE">are you streaming today?</span></div>
+        
+          <div style="overflow-wrap: anywhere"><span style="font-weight: 600; color: #7FD99A">pawnstorm</span><span style="color: #7E828C">: </span><span style="color: #D6D8DE">blitz grind lets go</span></div>
+        
+          <div style="overflow-wrap: anywhere"><span style="font-weight: 600; color: #B39DFF">lucia_plays</span><span style="color: #7E828C">: </span><span style="color: #D6D8DE">the new overlay looks so clean</span></div>
+        
+          <div style="overflow-wrap: anywhere"><span style="font-weight: 600; color: #E7A3C8">endgame_eli</span><span style="color: #7E828C">: </span><span style="color: #D6D8DE">what time control today?</span></div>
+        
+          <div style="overflow-wrap: anywhere"><span style="font-weight: 600; color: #5CC8FF">YourChannel</span><span style="color: #7E828C">: </span><span style="color: #D6D8DE">3+2, going live in a minute</span></div>
+        
+          <div style="overflow-wrap: anywhere"><span style="font-weight: 600; color: #7FD99A">tactics_tom</span><span style="color: #7E828C">: </span><span style="color: #D6D8DE">perfect timing, just got home</span></div>
+        
+      </div>
+      <div style="flex-shrink: 0; display: flex; gap: 0.4688cqw; padding: 0.9375cqw; border-top: 0.0781cqw solid #24262C">
+        <span style="flex: 1; min-width: 0; height: 2.5cqw; box-sizing: border-box; padding: 0 0.7812cqw; border: 0; border-radius: 0.4688cqw; background: #1E2025; box-shadow: inset 0 0 0 0.0781cqw #2A2C33; color: #E9EAEE; font-size: 1.0156cqw; display: flex; align-items: center; overflow: hidden; white-space: nowrap"><span style="color: #7E828C">Send a message</span></span>
+        <span style="width: 2.5cqw; height: 2.5cqw; flex-shrink: 0; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 0.4688cqw; background: #24262C; color: #7E828C">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width: 1.0938cqw; height: 1.0938cqw"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+        </span>
+      </div>
     </div>
   </div>
-</header>
 
-<section class="band alt" id="how">
-  <div class="wrap">
-    <h2>Three clicks, then you're live</h2>
-    <ol class="steps">
-      <li><b>Open</b><p>Castled spots your Chess.com tab in your browser and crops the board for you. Drag the corners if you want it different.</p></li>
-      <li><b>Connect</b><p>Sign in to Twitch and type your Chess.com username. You only do this once.</p></li>
-      <li><b>Go Live</b><p>Your title, the Chess category and your layout are already filled in. Press the button and play.</p></li>
-    </ol>
+  <div style="height: 4.0625cqw; flex-shrink: 0; box-sizing: border-box; display: flex; align-items: center; gap: 1.25cqw; padding: 0 0.7812cqw 0 1.25cqw; background: #141519; border-top: 0.0781cqw solid #24262C; font-size: 0.9375cqw">
+    <span style="display: flex; align-items: center; gap: 0.5469cqw; font-weight: 600"><span style="width: 0.5469cqw; height: 0.5469cqw; border-radius: 50%; background: #7E828C"></span>Ready</span>
+    <span style="margin-left: auto"></span>
+    <span style="height: 2.5cqw; flex-shrink: 0; box-sizing: border-box; display: flex; align-items: center; gap: 0.625cqw; padding: 0 0.9375cqw; border: 0; border-radius: 0.4688cqw; background: transparent; box-shadow: inset 0 0 0 0.0781cqw #2A2C33; color: #E9EAEE; font-size: 1.0156cqw; font-weight: 500"><span aria-hidden="true" style="width: 0.625cqw; height: 0.625cqw; border-radius: 50%; background: #7E828C; animation: none"></span>Record</span>
+    <span style="height: 2.5cqw; flex-shrink: 0; display: flex; align-items: center; gap: 0.625cqw; padding: 0 1.25cqw; border-radius: 0.4688cqw; background: #FF5A36; color: #0B0C10; font-size: 1.0156cqw; font-weight: 600; text-decoration: none"><span aria-hidden="true" style="width: 0.625cqw; height: 0.625cqw; border-radius: 50%; background: #0B0C10"></span>Go Live</span>
   </div>
-</section>
+</div>
+</div>
+          </div>
+      </div>
+    </section>
+    <section style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 24px 24px 128px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center">
+      <h2 style="margin: 0; font-size: clamp(32px, 4.4vw, 52px); font-weight: 600; line-height: 1.08; letter-spacing: -0.035em; text-wrap: balance">The easiest way to go live.</h2>
+      <p style="margin: 0; max-width: 520px; font-size: 18px; line-height: 1.55; color: #9FA3AD; text-wrap: pretty">No OBS. No stream keys. No setup guides.</p>
+    </section>
+  </main>
 
-<section class="band">
-  <div class="wrap">
-    <h2>What viewers see</h2>
-    <div class="feat">
-      <div><h3>Just the board</h3><p>No tabs, taskbar or ads. Castled shows the board, sized and placed so it's easy to read.</p></div>
-      <div><h3>Your webcam, framed</h3><p>Pick your camera and mic and they slot into the layout. No camera? The layout adjusts.</p></div>
-      <div><h3>Live rating panel</h3><p>Your username, rating, and today's wins, losses and rating change, updated as games finish.</p></div>
-      <div><h3>Recording built in</h3><p>Every stream can be saved to your computer too, ready to cut into a YouTube video.</p></div>
+  <footer class="foot" style="border-top: 1px solid #1A1C21">
+    <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 32px 24px 40px; display: flex; flex-direction: column; gap: 20px">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+        <span style="display: flex; align-items: center; gap: 10px; font-family: 'IBM Plex Sans', Inter, system-ui, sans-serif; font-size: 15px; font-weight: 600">
+          <svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><path d="M8 20V8H20M44 8H56V20M56 44V56H44M20 56H8V44" fill="none" stroke="#E9EAEE" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path><g fill="#E9EAEE"><rect x="19" y="19" width="8" height="8" rx="1"></rect><rect x="37" y="19" width="8" height="8" rx="1"></rect><rect x="19" y="37" width="8" height="8" rx="1"></rect><rect x="37" y="37" width="8" height="8" rx="1"></rect></g><g fill="#3A3F4B"><rect x="28" y="19" width="8" height="8" rx="1"></rect><rect x="19" y="28" width="8" height="8" rx="1"></rect><rect x="37" y="28" width="8" height="8" rx="1"></rect><rect x="28" y="37" width="8" height="8" rx="1"></rect></g><rect x="28" y="28" width="8" height="8" rx="1" fill="#FF5A36"></rect></svg>
+          Castled
+        </span>
+        <nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px">
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="mailto:lukevideo500@gmail.com">Contact</a>
+        </nav>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 13px; color: #7E828C">
+        <p style="margin: 0">Compatible with Chess.com. Not affiliated with Chess.com, Twitch or YouTube.</p>
+        <p style="margin: 0">© 2026 Castled</p>
+      </div>
     </div>
-  </div>
-</section>
-
-<section class="band alt" id="fair">
-  <div class="wrap split">
-    <div>
-      <p class="big">No engine. Ever.</p>
-      <p class="lede" style="margin:0">Castled never shows evaluations, best moves or hints, and never touches your games. It only shows what you'd want viewers to see.</p>
-    </div>
-    <div>
-      <h3>Stream delay against snipers</h3>
-      <p class="small" style="font-size:16px">Turn on a 15, 30 or 60-second delay so opponents can't watch your stream to see your moves. Many tournaments require one, and Castled sets it with one switch.</p>
-      <h3 style="margin-top:22px">Gets you listed</h3>
-      <p class="small" style="font-size:16px">Castled sets your stream category and title the way Chess.com looks for, so you can show up as a live streamer there once your accounts are linked.</p>
-    </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="wrap">
-    <h2>Free to stream. Pro if you want more.</h2>
-    <div class="plans">
-      <div class="plan"><h3>Free</h3><p class="small">Everything you need to go live.</p>
-        <ul><li>Twitch streaming, with YouTube coming next</li><li>Auto board crop, webcam and mic</li><li>Rating and session score panel</li><li>Stream delay and local recording</li><li>Two layouts</li></ul></div>
-      <div class="plan"><h3>Pro (later)</h3><p class="small">For streamers who want to grow.</p>
-        <ul><li>More layouts, your colors and logo</li><li>No Castled watermark</li><li>Auto highlight clips and vertical Shorts after each game</li><li>Stream to several platforms at once</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<section class="band alt faq" id="faq">
-  <div class="wrap">
-    <h2>Questions</h2>
-    <details><summary>Is Castled made by Chess.com?</summary><p>No. Castled is an independent app that works with Chess.com. It isn't affiliated with or endorsed by Chess.com.</p></details>
-    <details><summary>Which platforms does it support?</summary><p>Mac and Windows. It streams to Twitch first, with YouTube and Kick planned next.</p></details>
-    <details><summary>Does it work with Lichess?</summary><p>Not yet. Lichess support is on the list after the beta.</p></details>
-    <details><summary>What does it cost?</summary><p>Streaming is free. A paid Pro plan with extra features will come later, and beta testers get Pro free.</p></details>
-    <details><summary>How do I join the beta?</summary><p>Email lukevideo500@gmail.com with your Twitch or Chess.com name and whether you're on Mac or Windows.</p></details>
-  </div>
-</section>
-
-<footer class="band">
-  <div class="wrap small">
-    <p><b style="color:var(--ink)">Castled</b> is in development. Contact: lukevideo500@gmail.com</p>
-    <p>Compatible with Chess.com. Castled is not affiliated with, endorsed by or sponsored by Chess.com. Twitch is a trademark of Twitch Interactive, Inc.</p>
-    <p><a href="/privacy">Privacy Policy</a> · <a href="/terms">Terms of Service</a></p>
-  </div>
-</footer>
-
-<script>
-{
-  const NS='http://www.w3.org/2000/svg', S=60, X0=30, Y0=30;
-  const board=document.getElementById('board'), pieces=document.getElementById('pieces');
-  let sq='';
-  for(let r=0;r<8;r++)for(let c=0;c<8;c++){
-    sq+=`<rect x="${X0+c*S}" y="${Y0+r*S}" width="${S}" height="${S}" fill="${(r+c)%2?'#8f6240':'#e8cfa0'}"/>`;
-  }
-  sq+=`<rect x="${X0}" y="${Y0}" width="${S*8}" height="${S*8}" fill="none" stroke="#47342a" stroke-width="2"/>`;
-  board.innerHTML=sq;
-  const glyph={k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟︎'};
-  const files='abcdefgh';
-  const setup=[
-    ['r','a8',0],['q','d8',0],['r','f8',0],['k','g8',0],['b','c8',0],['n','c6',0],
-    ['p','a7',0],['p','b7',0],['p','c7',0],['p','d6',0],['p','e5',0],['p','f7',0],['p','g7',0],['p','h7',0],
-    ['p','a2',1],['p','b2',1],['p','c2',1],['p','d3',1],['p','e4',1],['p','f2',1],['p','g2',1],['p','h2',1],
-    ['r','a1',1],['q','d1',1],['b','c4',1],['n','f3',1],['k','e1',1,'k'],['r','h1',1,'r']
-  ];
-  pieces.innerHTML=setup.map(([t,s,w,cls])=>{
-    const c=files.indexOf(s[0]), r=8-Number(s[1]);
-    const x=X0+c*S+S/2, y=Y0+r*S+46;
-    const fill=w?'#fbf6ec':'#1e1510', stroke=w?'#2a1d15':'#e8cfa0';
-    return `<text${cls?` class="${cls}"`:''} x="${x}" y="${y}" fill="${fill}" stroke="${stroke}" stroke-width="1.2">${glyph[t]}</text>`;
-  }).join('');
-}
-</script>
+  </footer>
+</div>
 </body>
 </html>

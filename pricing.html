@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pricing · Castled</title>
+<meta name="description" content="Streaming with Castled is free forever. Pro adds extras like highlight clips and multistreaming.">
+<meta name="theme-color" content="#0B0C10">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=IBM+Plex+Sans:wght@600&display=swap">
+<style>
+[hidden]{display:none !important}
+body{margin:0;background:#0B0C10}
+a{color:#E9EAEE}a:hover{color:#FFFFFF}
+a:focus-visible,summary:focus-visible{outline:2px solid #5CC8FF;outline-offset:2px;border-radius:4px}
+.nav a{color:#9FA3AD;text-decoration:none;white-space:nowrap}.nav a:hover,.nav a[aria-current="page"]{color:#E9EAEE}
+.foot a{color:#9FA3AD;text-decoration:none}.foot a:hover,.foot a[aria-current="page"]{color:#E9EAEE}
+.btn-primary:hover{background:#FFFFFF;color:#0B0C10}
+.btn-ghost:hover{background:#1E2025;color:#E9EAEE}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+details[open] .chev{transform:rotate(180deg)}
+.legal h2{margin:48px 0 12px;font-size:20px;font-weight:600;letter-spacing:-0.01em;color:#E9EAEE}
+.legal p{margin:0 0 16px}
+.legal ul{margin:0 0 16px;padding-left:20px;display:flex;flex-direction:column;gap:12px}
+.legal strong{color:#E9EAEE;font-weight:600}
+@media (max-width: 720px){.nav{order:3;width:100%;overflow-x:auto;gap:4px 16px !important;font-size:13px !important;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}}
+.plans{grid-template-columns:minmax(0,1fr)}
+.plan-pro{margin-top:48px;border-top:1px solid #24262C}
+@media (min-width: 800px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}.plan-free{padding-right:56px}.plan-pro{margin-top:0;border-top:0;border-left:1px solid #24262C;padding-left:56px}}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; display: flex; flex-direction: column; background: #0B0C10; color: #E9EAEE; font-family: Inter, system-ui, sans-serif; font-size: 16px; line-height: 1.5">
+
+  <header style="width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px">
+    <a href="index.html" style="display: flex; align-items: center; gap: 10px; color: #E9EAEE; text-decoration: none; font-family: 'IBM Plex Sans', Inter, system-ui, sans-serif; font-size: 17px; font-weight: 600; letter-spacing: -0.01em">
+      <svg viewBox="0 0 64 64" width="22" height="22" aria-hidden="true"><path d="M8 20V8H20M44 8H56V20M56 44V56H44M20 56H8V44" fill="none" stroke="#E9EAEE" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path><g fill="#E9EAEE"><rect x="19" y="19" width="8" height="8" rx="1"></rect><rect x="37" y="19" width="8" height="8" rx="1"></rect><rect x="19" y="37" width="8" height="8" rx="1"></rect><rect x="37" y="37" width="8" height="8" rx="1"></rect></g><g fill="#3A3F4B"><rect x="28" y="19" width="8" height="8" rx="1"></rect><rect x="19" y="28" width="8" height="8" rx="1"></rect><rect x="37" y="28" width="8" height="8" rx="1"></rect><rect x="28" y="37" width="8" height="8" rx="1"></rect></g><rect x="28" y="28" width="8" height="8" rx="1" fill="#FF5A36"></rect></svg>
+      Castled
+    </a>
+    <nav aria-label="Main" class="nav" style="display: flex; align-items: center; gap: 4px 28px; font-size: 14px">
+      <a href="how-it-works.html">How it works</a>
+      <a href="pricing.html" aria-current="page">Pricing</a>
+      <a href="faq.html">FAQ</a>
+    </nav>
+    <a href="early-access.html" class="btn-primary" style="height: 36px; display: flex; align-items: center; padding: 0 16px; border-radius: 8px; background: #E9EAEE; color: #0B0C10; font-size: 14px; font-weight: 600; text-decoration: none">Get early access</a>
+  </header>
+
+  <main style="flex: 1; width: 100%; overflow-x: clip">
+    <section style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 72px 24px 120px; display: flex; flex-direction: column; gap: 64px">
+      <div style="display: flex; flex-direction: column; gap: 16px; max-width: 720px">
+        <h1 style="margin: 0; font-size: clamp(36px, 5vw, 56px); font-weight: 600; line-height: 1.05; letter-spacing: -0.035em; text-wrap: balance">Free to stream.</h1>
+        <p style="margin: 0; font-size: 18px; line-height: 1.55; color: #9FA3AD; text-wrap: pretty">Everything you need to go live is free. Pro adds extras like highlight clips and multistreaming.</p>
+      </div>
+      <div class="plans" style="display: grid; border-top: 1px solid #24262C">
+        <div class="plan plan-free" style="position: relative; display: flex; flex-direction: column; gap: 32px; padding-top: 40px">
+          <span aria-hidden="true" style="position: absolute; left: -12%; top: -24px; width: 72%; height: 280px; pointer-events: none; background: radial-gradient(closest-side, rgba(92,200,255,0.14), rgba(92,200,255,0))"></span>
+          <div style="position: relative; display: flex; flex-direction: column; gap: 14px">
+            <h2 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em">Free Forever</h2>
+            <p style="margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px"><span style="font-size: clamp(52px, 6vw, 72px); font-weight: 600; line-height: 1; letter-spacing: -0.04em">$0</span><span style="font-size: 15px; color: #9FA3AD">No card needed</span></p>
+          </div>
+          <a href="early-access.html" class="btn-primary" style="position: relative; align-self: flex-start; height: 44px; display: flex; align-items: center; padding: 0 20px; border-radius: 8px; background: #E9EAEE; color: #0B0C10; font-size: 15px; font-weight: 600; text-decoration: none">Get early access</a>
+          <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; font-size: 16px; color: #C9CCD3; position: relative">
+            <li style="display: flex; align-items: flex-start; gap: 10px"><svg style="flex-shrink: 0; margin-top: 3px" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5CC8FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Stream to Twitch or YouTube</li>
+            <li style="display: flex; align-items: flex-start; gap: 10px"><svg style="flex-shrink: 0; margin-top: 3px" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5CC8FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Automatic board crop</li>
+            <li style="display: flex; align-items: flex-start; gap: 10px"><svg style="flex-shrink: 0; margin-top: 3px" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5CC8FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Webcam and mic</li>
+            <li style="display: flex; align-items: flex-start; gap: 10px"><svg style="flex-shrink: 0; margin-top: 3px" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5CC8FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Chat in the app</li>
+            <li style="display: flex; align-items: flex-start; gap: 10px"><svg style="flex-shrink: 0; margin-top: 3px" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5CC8FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Session stats</li>
+            <li style="display: flex; align-items: flex-start; gap: 10px"><svg style="flex-shrink: 0; margin-top: 3px" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5CC8FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Stream delay</li>
+            <li style="display: flex; align-items: flex-start; gap: 10px"><svg style="flex-shrink: 0; margin-top: 3px" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5CC8FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Local recording</li>
+            <li style="display: flex; align-items: flex-start; gap: 10px"><svg style="flex-shrink: 0; margin-top: 3px" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5CC8FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>Board + Cam and Board Focus scenes</li>
+          </ul>
+        </div>
+        <div class="plan plan-pro" style="display: flex; flex-direction: column; gap: 32px; padding-top: 40px">
+          <div style="display: flex; flex-direction: column; gap: 14px">
+            <h2 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.02em">Pro</h2>
+            <p style="margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px"><span style="font-size: clamp(52px, 6vw, 72px); font-weight: 600; line-height: 1; letter-spacing: -0.04em; color: #5B606B">Soon</span><span style="font-size: 15px; color: #9FA3AD">Price announced at launch</span></p>
+          </div>
+          <p style="height: 44px; margin: 0; display: flex; align-items: center; font-size: 15px; color: #9FA3AD">Everything in Free, plus:</p>
+          <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; font-size: 16px; color: #C9CCD3">
+            <li style="display: flex; align-items: flex-start; gap: 10px"><svg style="flex-shrink: 0; margin-top: 3px" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7E828C" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>Build your own scenes, with your colors and logo</li>
+            <li style="display: flex; align-items: flex-start; gap: 10px"><svg style="flex-shrink: 0; margin-top: 3px" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7E828C" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>No Castled watermark</li>
+            <li style="display: flex; align-items: flex-start; gap: 10px"><svg style="flex-shrink: 0; margin-top: 3px" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7E828C" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>Highlight clips and Shorts after each game</li>
+            <li style="display: flex; align-items: flex-start; gap: 10px"><svg style="flex-shrink: 0; margin-top: 3px" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7E828C" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>Stream to several platforms at once</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot" style="border-top: 1px solid #1A1C21">
+    <div style="max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 32px 24px 40px; display: flex; flex-direction: column; gap: 20px">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+        <span style="display: flex; align-items: center; gap: 10px; font-family: 'IBM Plex Sans', Inter, system-ui, sans-serif; font-size: 15px; font-weight: 600">
+          <svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><path d="M8 20V8H20M44 8H56V20M56 44V56H44M20 56H8V44" fill="none" stroke="#E9EAEE" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"></path><g fill="#E9EAEE"><rect x="19" y="19" width="8" height="8" rx="1"></rect><rect x="37" y="19" width="8" height="8" rx="1"></rect><rect x="19" y="37" width="8" height="8" rx="1"></rect><rect x="37" y="37" width="8" height="8" rx="1"></rect></g><g fill="#3A3F4B"><rect x="28" y="19" width="8" height="8" rx="1"></rect><rect x="19" y="28" width="8" height="8" rx="1"></rect><rect x="37" y="28" width="8" height="8" rx="1"></rect><rect x="28" y="37" width="8" height="8" rx="1"></rect></g><rect x="28" y="28" width="8" height="8" rx="1" fill="#FF5A36"></rect></svg>
+          Castled
+        </span>
+        <nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px">
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms</a>
+          <a href="mailto:lukevideo500@gmail.com">Contact</a>
+        </nav>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: 13px; color: #7E828C">
+        <p style="margin: 0">Compatible with Chess.com. Not affiliated with Chess.com, Twitch or YouTube.</p>
+        <p style="margin: 0">© 2026 Castled</p>
+      </div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
