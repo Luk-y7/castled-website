@@ -21,6 +21,14 @@ The marketing site for Castled, served at castled.pages.dev. Plain HTML and CSS,
 
 Open `index.html` in a browser, or run `npx serve .` in this folder and open the address it prints. The early access form needs the Function, so it only works on Cloudflare or under `npx wrangler pages dev . --kv EARLY_ACCESS` (local test storage, nothing is sent anywhere).
 
+## Tests
+
+The early access Function has unit tests (fake storage, fake network, nothing is sent anywhere). They need Node 20 or newer and no install step:
+
+```
+node --test --no-warnings tests/early-access.test.mjs
+```
+
 ## Deploying
 
 Cloudflare Pages deploys this repo from `main` automatically. There is no build step. The build output directory is the repo root.
@@ -32,6 +40,15 @@ The form posts to `/api/early-access`, which saves each application in Workers K
 1. Storage & databases > KV > Create a namespace, for example `castled-early-access`.
 2. Workers & Pages > `castled` > Settings > Bindings > Add > KV namespace. Variable name `EARLY_ACCESS`, pick that namespace, save. Then redeploy (Deployments > the latest one > Retry deployment) so the binding takes effect.
 3. Optional: add a plain-text variable `EARLY_ACCESS_WEBHOOK` with a Discord or Slack incoming-webhook URL to get a message for each application.
+4. To get every application **by email** (this is not on by default; without it nothing is emailed, the applications only sit in KV):
+   1. Make a free account at [resend.com](https://resend.com) using the address that should receive the emails, `lukevideo500@gmail.com`. Resend's shared test sender (`onboarding@resend.dev`, which the Function uses by default) can only send to the address the Resend account was created with, so the account must use that address.
+   2. In Resend: API Keys > Create API Key (permission "Sending access") and copy the key.
+   3. In Cloudflare: Workers & Pages > `castled` > Settings > Variables and Secrets > Add. Type **Secret**, name `RESEND_API_KEY`, paste the key, for the **Production** environment. Save, then redeploy (Deployments > the latest one > Retry deployment).
+   4. Test it by sending yourself an application on the live form. The email arrives from "Castled early access" with the applicant's answers, and Reply goes to the applicant.
+
+   Optional plain-text variables: `NOTIFY_EMAIL` (send to a different address; with the shared test sender that address must be the Resend account's own) and `EARLY_ACCESS_FROM` (a sender on a domain you have verified in Resend, which lifts that limit).
+
+   If no email arrives: Cloudflare > `castled` > the latest deployment > Functions > Real-time logs, then submit the form. The Function logs `RESEND_API_KEY is not set` or `email not sent, Resend answered <status>: <reason>`. The application itself is always saved first, and the applicant always sees success once it is saved, whether or not the email went out. Sending the same answers again does not email again; changed answers send an "Updated" email.
 
 Until step 2 is done, the form shows "your application wasn't sent" and points people to the contact email. It never claims success without saving.
 
@@ -41,7 +58,7 @@ Applications are stored under the key `email:<lowercased address>`, so applying 
 
 - `index.html` has the Google site verification tag in `<head>`. Keep it.
 - Keep `privacy.html` and `terms.html` at these paths. Your Twitch and Google app settings probably link to them.
-- The early access form stores answers in Cloudflare (see "Early access form setup"). If you move them somewhere else, update the "Early access applications" section of the Privacy Policy to match.
+- The early access form stores answers in Cloudflare and emails a copy through Resend (see "Early access form setup"). If you move them somewhere else, update the "Early access applications" section of the Privacy Policy to match.
 - The options on the form (Twitch, Mac, and so on) are also listed in `functions/api/early-access.js`. If you rename an option on the page, rename it there too, or the form will reject it.
 - Every page is self-contained. The header and footer are repeated on each page, so change them on every page.
 - Chess.com wording: the site may say "Compatible with Chess.com" and "Not affiliated with Chess.com", plus factual answers in the FAQ and legal pages. Don't use Chess.com's logo, piece sets, board colors or feature names.
