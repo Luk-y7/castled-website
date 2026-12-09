@@ -205,3 +205,16 @@ test('the page never uses red, which means live on this site', () => {
   const html = page().replace(/<svg[\s\S]*?<\/svg>/g, '');
   assert.ok(!/#FF5A36/i.test(html));
 });
+
+test('the marketing pages do not offer Windows without saying it is coming soon (streaming on Windows is on the Coming soon list)', () => {
+  for (const file of ['index.html', 'faq.html', 'pricing.html', 'how-it-works.html']) {
+    const text = read(file)
+      .replace(/<!--[\s\S]*?-->/g, ' ')
+      .replace(/<(style|script|svg)[\s\S]*?<\/\1>/g, ' ');
+    // Look at every place the word appears: the visible text and the description or other attributes.
+    const sentences = text.replace(/<[^>]*>/g, (tag) => ' ' + [...tag.matchAll(/(?:content|alt|aria-label)="([^"]*)"/g)].map((m) => m[1]).join('. ') + '. ').split(/(?<=[.!?])\s+|\n/);
+    for (const sentence of sentences.filter((s) => /windows/i.test(s))) {
+      assert.match(sentence, /coming soon|not yet/i, `${file}: "${sentence.trim()}" names Windows without saying it is coming soon`);
+    }
+  }
+});
