@@ -36,7 +36,7 @@ const compare = (a, b) => {
 test('the release notes page exists and is titled Release notes', () => {
   assert.ok(PAGES.includes('release-notes.html'));
   const html = page();
-  assert.match(html, /<title>Release notes · Castled<\/title>/);
+  assert.match(html, /<title>Release notes · castled\.live<\/title>/);
   assert.equal(html.match(/<h1[ >]/g).length, 1);
   assert.match(html, /<h1[^>]*>Release notes<\/h1>/);
   assert.equal(html.match(/<main[ >]/g).length, 1);
@@ -124,7 +124,7 @@ test('each version groups its bullets under New, Improved or Fixed, with no empt
 
 test('the first entry mentions this week’s changes, and says it is an early access build', () => {
   const html = page();
-  for (const phrase of ['Early access build', 'choose a folder', 'Made with Castled', 'chat in its own window', 'more reliable', 'viewer count', 'game info strip', 'Music from a file', 'push to talk', 'lighter on memory']) {
+  for (const phrase of ['Early access build', 'choose a folder', 'Made with castled.live', 'chat in its own window', 'more reliable', 'viewer count', 'game info strip', 'Music from a file', 'push to talk', 'lighter on memory']) {
     assert.ok(html.toLowerCase().includes(phrase.toLowerCase()), phrase);
   }
 });
@@ -137,7 +137,7 @@ test('the notes only claim a Game info layer when the app has one, and say where
     const layers = /LAYER_TYPES = \[([^\]]*)\]/.exec(readFileSync(sceneTypes, 'utf8'))?.[1] ?? '';
     assert.ok(/game/i.test(layers), 'the page names a Game info layer but the app has no such layer');
   }
-  assert.ok(/push to talk works while a Castled window is in front/i.test(html), 'push to talk limit is stated');
+  assert.ok(/push to talk works while a castled\.live window is in front/i.test(html), 'push to talk limit is stated');
 });
 
 test('lists in the Coming soon section have space above them', () => {
@@ -171,7 +171,7 @@ test('the Coming soon list has only what is not built, and not the removed Encod
   assert.ok(html.indexOf('id="coming-soon"') > html.lastIndexOf('data-version='));
 });
 
-test('the vertical video note says Castled does not post to Shorts, Reels or TikTok, and the Pro features say Pro', () => {
+test('the vertical video note says castled.live does not post to Shorts, Reels or TikTok, and the Pro features say Pro', () => {
   const newest = versionSections(page())[0].body;
   const items = [...newest.matchAll(/<li>([^<]*)<\/li>/g)].map((m) => m[1]);
   const pick = (re) => items.find((text) => re.test(text)) ?? '';

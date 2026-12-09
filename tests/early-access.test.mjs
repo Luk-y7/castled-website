@@ -6,7 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { onRequestPost } from '../functions/api/early-access.js';
 
-const ORIGIN = 'https://castled.pages.dev';
+const ORIGIN = 'https://castled.live';
 
 function fakeKV() {
   const data = new Map();
@@ -99,8 +99,9 @@ test('a new application is saved and emailed to the owner', async () => {
     assert.ok(sent[0].init.headers['user-agent'], 'Resend rejects requests with no User-Agent');
     assert.deepEqual(sent[0].body.to, ['lukevideo500@gmail.com']);
     assert.equal(sent[0].body.reply_to, 'streamer@example.com');
-    assert.match(sent[0].body.from, /<onboarding@resend\.dev>$/);
-    assert.equal(sent[0].body.subject, 'New Castled early access application: streamer@example.com');
+    assert.equal(sent[0].body.from, '"castled.live early access" <onboarding@resend.dev>');
+    assert.match(sent[0].body.text, /^Someone new applied for castled\.live early access\./);
+    assert.equal(sent[0].body.subject, 'New castled.live early access application: streamer@example.com');
     assert.match(sent[0].body.text, /Email: streamer@example\.com/);
     assert.match(sent[0].body.text, /Name: Sam/);
     assert.match(sent[0].body.text, /Streams on: Twitch/);
@@ -117,11 +118,11 @@ test('NOTIFY_EMAIL and EARLY_ACCESS_FROM override the defaults', async () => {
       EARLY_ACCESS: fakeKV(),
       RESEND_API_KEY: 'k',
       NOTIFY_EMAIL: 'someone@else.test',
-      EARLY_ACCESS_FROM: 'Castled <hello@mail.example.test>',
+      EARLY_ACCESS_FROM: 'castled.live <hello@mail.example.test>',
     });
     const [sent] = emailCalls(calls);
     assert.deepEqual(sent.body.to, ['someone@else.test']);
-    assert.equal(sent.body.from, 'Castled <hello@mail.example.test>');
+    assert.equal(sent.body.from, 'castled.live <hello@mail.example.test>');
   });
 });
 
@@ -171,7 +172,7 @@ test('sending the same answers again does not email again; changed answers email
     await submit(Object.assign({}, APPLICATION, { notes: 'Changed my mind about OBS' }), env);
     const sent = emailCalls(calls);
     assert.equal(sent.length, 2);
-    assert.equal(sent[1].body.subject, 'Updated Castled early access application: streamer@example.com');
+    assert.equal(sent[1].body.subject, 'Updated castled.live early access application: streamer@example.com');
     assert.equal(kv.data.size, 1, 'still one entry per address');
   });
 });
@@ -186,7 +187,7 @@ test('the Discord/Slack webhook still works next to the email', async () => {
     assert.equal(response.status, 200);
     const hook = calls.find((call) => call.url === 'https://hooks.example.test/abc');
     assert.ok(hook, 'webhook was called');
-    assert.match(hook.body.content, /^New Castled early access application: streamer@example\.com/);
+    assert.match(hook.body.content, /^New castled\.live early access application: streamer@example\.com/);
     assert.equal(emailCalls(calls).length, 1);
   });
 });
@@ -199,6 +200,31 @@ test('nothing is emailed for rejected or bot submissions', async () => {
     assert.equal((await submit(Object.assign({}, APPLICATION, { computer: 'Toaster' }), env)).status, 400);
     assert.equal((await submit(APPLICATION, env, { origin: 'https://evil.test' })).status, 403);
     assert.equal(env.EARLY_ACCESS.data.size, 0);
+    assert.equal(calls.length, 0);
+  });
+});
+
+test('the same-origin check accepts castled.live and rejects every other origin', async () => {
+  await withFakes({}, async ({ calls }) => {
+    const env = () => ({ EARLY_ACCESS: fakeKV() });
+    // The form on https://castled.live posts to https://castled.live/api/early-access.
+    assert.equal((await submit(APPLICATION, env(), { origin: 'https://castled.live' })).status, 200);
+    // No Origin header at all (some privacy settings strip it) is still accepted, as before.
+    const bare = fakeContext(APPLICATION, env());
+    bare.request.headers.delete('origin');
+    assert.equal((await onRequestPost(bare)).status, 200);
+    // Anything else is refused, including look-alikes and the old and www addresses.
+    for (const origin of [
+      'https://evil.test',
+      'https://castled.live.evil.test',
+      'https://evilcastled.live',
+      'http://castled.live',
+      'https://castled.live:8443',
+      'https://www.castled.live',
+      'https://castled.pages.dev',
+    ]) {
+      assert.equal((await submit(APPLICATION, env(), { origin })).status, 403, origin);
+    }
     assert.equal(calls.length, 0);
   });
 });

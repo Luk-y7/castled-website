@@ -22,7 +22,8 @@
 const MAX_BODY_BYTES = 10 * 1024;
 
 const DEFAULT_NOTIFY_EMAIL = 'lukevideo500@gmail.com';
-const DEFAULT_FROM = 'Castled early access <onboarding@resend.dev>';
+// The display name is in quotes because it contains a dot (RFC 5322); the address is unchanged.
+const DEFAULT_FROM = '"castled.live early access" <onboarding@resend.dev>';
 const RESEND_URL = 'https://api.resend.com/emails';
 
 const TEXT_LIMITS = {
@@ -74,7 +75,7 @@ async function emailOwner(env, application, isNew) {
     return label + ': ' + (value || '-');
   };
   const body = [
-    isNew ? 'Someone new applied for Castled early access.' : 'An existing applicant changed their answers.',
+    isNew ? 'Someone new applied for castled.live early access.' : 'An existing applicant changed their answers.',
     '',
     line('Email', application.email),
     line('Name', application.name),
@@ -103,7 +104,7 @@ async function emailOwner(env, application, isNew) {
         from: from,
         to: [to],
         reply_to: application.email,
-        subject: (isNew ? 'New' : 'Updated') + ' Castled early access application: ' + application.email,
+        subject: (isNew ? 'New' : 'Updated') + ' castled.live early access application: ' + application.email,
         text: body,
       }),
     });
@@ -194,7 +195,7 @@ export async function onRequestPost(context) {
 
   if (worthTelling && env.EARLY_ACCESS_WEBHOOK) {
     const summary =
-      (isNew ? 'New' : 'Updated') + ' Castled early access application: ' + email +
+      (isNew ? 'New' : 'Updated') + ' castled.live early access application: ' + email +
       ' (streams on: ' + (application.streams_on || '-') +
       ', computer: ' + (application.computer || '-') +
       ', chess: ' + (application.chess_username || '-') + ')';
