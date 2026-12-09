@@ -11,11 +11,16 @@ The marketing site for Castled, served at castled.pages.dev. Plain HTML and CSS,
 | `pricing.html` | Pricing |
 | `faq.html` | FAQ |
 | `early-access.html` | Early access application form |
+| `release-notes.html` | Release notes, one section per version (the app's "Release notes" button opens it) |
 | `privacy.html` | Privacy Policy |
 | `terms.html` | Terms of Service |
 | `assets/board.png` | The chess board picture used on Home and How it works |
 | `assets/favicon.svg` | Browser tab icon |
 | `functions/api/early-access.js` | Cloudflare Pages Function that receives and stores early access applications |
+
+## Adding a release
+
+Copy the newest `<section class="release" ...>` in `release-notes.html`, paste it above it, and change its `id` (`v0-1-0` for 0.1.0), its `data-version`, the title id and `aria-labelledby`, the date and the bullets. Keep only the groups (New, Improved, Fixed) that have items, and move finished things out of "Coming soon". The newest version must match `version` in the app's `package.json`; the test checks it.
 
 ## Preview
 
@@ -27,7 +32,10 @@ The early access Function has unit tests (fake storage, fake network, nothing is
 
 ```
 node --test --no-warnings tests/early-access.test.mjs
+node --test --no-warnings tests/release-notes.test.mjs
 ```
+
+`node --test --no-warnings tests/*.test.mjs` runs both. The release notes test also checks that every page links to the release notes page and that the newest version matches the app's `package.json` (it looks for the app in the folder next to this one, and skips that one check when it is not there).
 
 ## Deploying
 
