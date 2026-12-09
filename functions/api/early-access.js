@@ -194,16 +194,22 @@ export async function onRequestPost(context) {
   const worthTelling = isNew || !sameAnswers(existing, application);
 
   if (worthTelling && env.EARLY_ACCESS_WEBHOOK) {
+    // The email and the chess username are typed by strangers. Slack turns <!channel>, <!here> and
+    // <@U123> into pings, so no angle brackets go into the message; Discord pings on @everyone,
+    // @here and roles unless allowed_mentions says otherwise (an empty parse list: ping nobody).
+    const plain = function (value) {
+      return value.replace(/[<>]/g, '');
+    };
     const summary =
-      (isNew ? 'New' : 'Updated') + ' castled.live early access application: ' + email +
+      (isNew ? 'New' : 'Updated') + ' castled.live early access application: ' + plain(email) +
       ' (streams on: ' + (application.streams_on || '-') +
       ', computer: ' + (application.computer || '-') +
-      ', chess: ' + (application.chess_username || '-') + ')';
-    // Discord reads "content", Slack reads "text"; each ignores the other.
+      ', chess: ' + (plain(application.chess_username) || '-') + ')';
+    // Discord reads "content" and "allowed_mentions", Slack reads "text"; each ignores the rest.
     const notify = fetch(env.EARLY_ACCESS_WEBHOOK, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ content: summary, text: summary }),
+      body: JSON.stringify({ content: summary, text: summary, allowed_mentions: { parse: [] } }),
     }).catch(function (err) {
       console.error('early-access: webhook failed', err);
     });

@@ -46,9 +46,10 @@ node --test --no-warnings tests/early-access.test.mjs
 node --test --no-warnings tests/redirect.test.mjs
 node --test --no-warnings tests/brand.test.mjs
 node --test --no-warnings tests/release-notes.test.mjs
+node --test --no-warnings tests/links.test.mjs
 ```
 
-`node --test --no-warnings tests/*.test.mjs` runs all four. The brand test fails if the name is written with a capital C anywhere a visitor can see it, if a page title does not name castled.live, if a page lacks its canonical link, or if the Chess.com footer wording changes. The redirect has been tested only with fake requests; it has never run on Cloudflare. The release notes test also checks that every page links to the release notes page and that the newest version matches the app's `package.json` (it looks for the app in the folder next to this one, and skips that one check when it is not there).
+`node --test --no-warnings tests/*.test.mjs` runs all five. The brand test fails if the name is written with a capital C anywhere a visitor can see it, if a page title does not name castled.live, if a page lacks its canonical link, or if the Chess.com footer wording changes. The redirect has been tested only with fake requests; it has never run on Cloudflare. The release notes test also checks that every page links to the release notes page and that the newest version matches the app's `package.json` (it looks for the app in the folder next to this one, and skips that one check when it is not there). It also fails if the home page, the FAQ, the pricing page or How it works offer Windows without saying it is coming soon (streaming on Windows is still on the release notes' Coming soon list), so change both together when Windows streaming ships. The links test fails on a placeholder or broken link, a picture with no alt attribute, a form field with no label, a skipped heading level, a second contact address, or any price other than $0 (the Pro price is not decided). The early access test also fails if a text box on the form has no `maxlength` equal to the Function's limit for it (a longer paste would be refused with a 413 and the visitor would only see "something went wrong").
 
 ## Deploying
 

@@ -66,14 +66,14 @@ button:focus-visible{outline:2px solid #5CC8FF;outline-offset:2px}
           <form id="ea-form" novalidate aria-label="Early access application" style="display: flex; flex-direction: column; gap: 32px">
             <div style="display: flex; flex-direction: column; gap: 10px">
               <label for="ea-email" style="font-size: 15px; font-weight: 500; color: #C9CCD3">Email</label>
-              <input id="ea-email" name="email" class="ea-field" type="email" autocomplete="email" value="" aria-invalid="false" aria-describedby="ea-email-error" style="width: 100%; box-sizing: border-box; height: 48px; padding: 0 14px; border: 0; border-radius: 8px; background: #141519; color: #E9EAEE; font-size: 16px; box-shadow: inset 0 0 0 1px #2A2C33">
+              <input id="ea-email" name="email" class="ea-field" type="email" autocomplete="email" maxlength="254" value="" aria-invalid="false" aria-describedby="ea-email-error" style="width: 100%; box-sizing: border-box; height: 48px; padding: 0 14px; border: 0; border-radius: 8px; background: #141519; color: #E9EAEE; font-size: 16px; box-shadow: inset 0 0 0 1px #2A2C33">
               
                 <p id="ea-email-error" hidden style="margin: 0; font-size: 14px; color: #F2B544">Enter your email so we can send your invite.</p>
               
             </div>
             <div style="display: flex; flex-direction: column; gap: 10px">
               <label for="ea-name" style="font-size: 15px; font-weight: 500; color: #C9CCD3">Name <span style="font-weight: 400; color: #7E828C">(optional)</span></label>
-              <input id="ea-name" name="name" class="ea-field" type="text" value="" autocomplete="name" style="width: 100%; box-sizing: border-box; height: 48px; padding: 0 14px; border: 0; border-radius: 8px; background: #141519; color: #E9EAEE; font-size: 16px; box-shadow: inset 0 0 0 1px #2A2C33">
+              <input id="ea-name" name="name" class="ea-field" type="text" value="" autocomplete="name" maxlength="100" style="width: 100%; box-sizing: border-box; height: 48px; padding: 0 14px; border: 0; border-radius: 8px; background: #141519; color: #E9EAEE; font-size: 16px; box-shadow: inset 0 0 0 1px #2A2C33">
             </div>
             <div style="display: flex; flex-direction: column; gap: 10px">
               <span id="ea-where" style="font-size: 15px; font-weight: 500; color: #C9CCD3">Where do you stream?</span>
@@ -91,11 +91,11 @@ button:focus-visible{outline:2px solid #5CC8FF;outline-offset:2px}
             </div>
             <div style="display: flex; flex-direction: column; gap: 10px">
               <label for="ea-channel" style="font-size: 15px; font-weight: 500; color: #C9CCD3">Channel link <span style="font-weight: 400; color: #7E828C">(optional)</span></label>
-              <input id="ea-channel" name="channel" class="ea-field" type="text" value="" placeholder="twitch.tv/yourname" style="width: 100%; box-sizing: border-box; height: 48px; padding: 0 14px; border: 0; border-radius: 8px; background: #141519; color: #E9EAEE; font-size: 16px; box-shadow: inset 0 0 0 1px #2A2C33">
+              <input id="ea-channel" name="channel" class="ea-field" type="text" value="" maxlength="200" placeholder="twitch.tv/yourname" style="width: 100%; box-sizing: border-box; height: 48px; padding: 0 14px; border: 0; border-radius: 8px; background: #141519; color: #E9EAEE; font-size: 16px; box-shadow: inset 0 0 0 1px #2A2C33">
             </div>
             <div style="display: flex; flex-direction: column; gap: 10px">
               <label for="ea-chess" style="font-size: 15px; font-weight: 500; color: #C9CCD3">Chess username</label>
-              <input id="ea-chess" name="chess_username" class="ea-field" type="text" value="" autocomplete="off" style="width: 100%; box-sizing: border-box; height: 48px; padding: 0 14px; border: 0; border-radius: 8px; background: #141519; color: #E9EAEE; font-size: 16px; box-shadow: inset 0 0 0 1px #2A2C33">
+              <input id="ea-chess" name="chess_username" class="ea-field" type="text" value="" autocomplete="off" maxlength="60" style="width: 100%; box-sizing: border-box; height: 48px; padding: 0 14px; border: 0; border-radius: 8px; background: #141519; color: #E9EAEE; font-size: 16px; box-shadow: inset 0 0 0 1px #2A2C33">
             </div>
             <div style="display: flex; flex-direction: column; gap: 10px">
               <span id="ea-computer" style="font-size: 15px; font-weight: 500; color: #C9CCD3">Which computer will you stream from?</span>
@@ -137,7 +137,7 @@ button:focus-visible{outline:2px solid #5CC8FF;outline-offset:2px}
             </div>
             <div style="display: flex; flex-direction: column; gap: 10px">
               <label for="ea-notes" style="font-size: 15px; font-weight: 500; color: #C9CCD3">Anything else? <span style="font-weight: 400; color: #7E828C">(optional)</span></label>
-              <textarea id="ea-notes" name="notes" class="ea-field" rows="4" style="width: 100%; box-sizing: border-box; height: 48px; padding: 0 14px; border: 0; border-radius: 8px; background: #141519; color: #E9EAEE; font-size: 16px; height: auto; min-height: 120px; padding: 12px 14px; line-height: 1.5; resize: vertical; box-shadow: inset 0 0 0 1px #2A2C33"></textarea>
+              <textarea id="ea-notes" name="notes" class="ea-field" rows="4" maxlength="2000" style="width: 100%; box-sizing: border-box; height: 48px; padding: 0 14px; border: 0; border-radius: 8px; background: #141519; color: #E9EAEE; font-size: 16px; height: auto; min-height: 120px; padding: 12px 14px; line-height: 1.5; resize: vertical; box-shadow: inset 0 0 0 1px #2A2C33"></textarea>
             </div>
             <div aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden">
               <label for="ea-website">Leave this empty</label>

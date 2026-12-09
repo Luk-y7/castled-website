@@ -4,6 +4,7 @@
 // request context, and a fake `fetch`, so no network is used and nothing is stored anywhere.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { onRequestPost } from '../functions/api/early-access.js';
 
 const ORIGIN = 'https://castled.live';
@@ -234,5 +235,50 @@ test('with no KV binding the form says so (503) and sends no email', async () =>
     const response = await submit(APPLICATION, { RESEND_API_KEY: 'k' });
     assert.equal(response.status, 503);
     assert.equal(calls.length, 0);
+  });
+});
+
+test('the webhook message cannot ping a whole Discord server or Slack channel', async () => {
+  // The chess username and the email are typed by strangers and go into the webhook text.
+  await withFakes({}, async ({ calls }) => {
+    const response = await submit(
+      Object.assign({}, APPLICATION, { chess_username: '@everyone <!channel> <@&123456789>', email: 'a@everyone.example.test' }),
+      { EARLY_ACCESS: fakeKV(), EARLY_ACCESS_WEBHOOK: 'https://hooks.example.test/abc' }
+    );
+    assert.equal(response.status, 200);
+    const hook = calls.find((call) => call.url === 'https://hooks.example.test/abc');
+    assert.ok(hook, 'webhook was called');
+    // Discord: an empty parse list switches every @everyone, @here, role and user ping off.
+    assert.deepEqual(hook.body.allowed_mentions, { parse: [] });
+    // Slack: <!channel>, <!here> and <@U...> are markup that pings; the angle brackets must not survive.
+    assert.ok(!/[<>]/.test(hook.body.text), 'no angle brackets in the Slack text: ' + hook.body.text);
+    assert.ok(!/[<>]/.test(hook.body.content), 'no angle brackets in the Discord text: ' + hook.body.content);
+  });
+});
+
+test('every text box on the form has a maxlength equal to the Function limit, so a long paste is cut in the box and not refused', () => {
+  const source = readFileSync(new URL('../functions/api/early-access.js', import.meta.url), 'utf8');
+  const limits = Object.fromEntries([...(/const TEXT_LIMITS = \{([\s\S]*?)\};/.exec(source)[1]).matchAll(/(\w+):\s*(\d+)/g)].map((m) => [m[1], Number(m[2])]));
+  assert.deepEqual(Object.keys(limits).sort(), ['channel', 'chess_username', 'name', 'notes']);
+  const html = readFileSync(new URL('../early-access.html', import.meta.url), 'utf8');
+  const wanted = Object.assign({ email: 254 }, limits);
+  for (const [name, limit] of Object.entries(wanted)) {
+    const tag = new RegExp('<(?:input|textarea)\\b[^>]*\\sname="' + name + '"[^>]*>').exec(html)?.[0];
+    assert.ok(tag, 'the form has a field named ' + name);
+    assert.equal(/\smaxlength="(\d+)"/.exec(tag)?.[1], String(limit), name + ' maxlength');
+  }
+});
+
+test('the size cap refuses a body over it with 413, and the biggest body the form can build stays under it', async () => {
+  // The biggest body the page can build is every box at its maxlength, every character a quote
+  // (JSON writes it as two characters): that must still fit under the cap.
+  const source = readFileSync(new URL('../functions/api/early-access.js', import.meta.url), 'utf8');
+  const cap = Number(/const MAX_BODY_BYTES = (\d+) \* 1024;/.exec(source)[1]) * 1024;
+  const limits = [...(/const TEXT_LIMITS = \{([\s\S]*?)\};/.exec(source)[1]).matchAll(/(\d+)/g)].map((m) => Number(m[1]));
+  const worst = JSON.stringify({ email: '"'.repeat(254), a: '"'.repeat(limits.reduce((a, b) => a + b, 0)), choices: 'x'.repeat(200) }).length;
+  assert.ok(worst < cap, 'worst case ' + worst + ' fits under ' + cap);
+  await withFakes({}, async () => {
+    const response = await submit('{"notes":"' + 'a'.repeat(cap) + '"}', { EARLY_ACCESS: fakeKV() });
+    assert.equal(response.status, 413);
   });
 });
