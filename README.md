@@ -79,6 +79,7 @@ Applications are stored under the key `email:<lowercased address>`, so applying 
 ## Before you change things
 
 - `index.html` has the Google site verification tag in `<head>`. Keep it.
+- Every page has the Google Tag Manager tag (`GTM-WVN9TC3K`) right after `<head>`. Add it to any new page, once.
 - Keep `privacy.html` and `terms.html` at these paths. Your Twitch and Google app settings probably link to them (now https://castled.live/privacy and https://castled.live/terms; the old castled.pages.dev addresses redirect).
 - Brand: write the name `castled.live`, lower case, in anything a visitor sees or hears (titles, descriptions, headings, text, alt text, emails). Keep real names as they are: file names, CSS classes, the GitHub repository and the Cloudflare project (`castled`).
 - The early access form stores answers in Cloudflare and emails a copy through Resend (see "Early access form setup"). If you move them somewhere else, update the "Early access applications" section of the Privacy Policy to match.

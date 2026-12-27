@@ -192,9 +192,13 @@ test('Chess.com appears only in the two allowed phrases', () => {
   assert.ok(!/chess\.com/i.test(rest));
 });
 
-test('the page adds no script, no new stylesheet and no new font', () => {
+test('the page adds no script beyond the site-wide Google tag, no new stylesheet and no new font', () => {
   const html = page();
-  assert.ok(!/<script/i.test(html));
+  // The Google tag must be the same on every page, so compare with the pricing page.
+  const scripts = (h) => h.match(/<script[\s\S]*?<\/script>/gi) ?? [];
+  assert.equal(scripts(html).length, 2);
+  assert.match(scripts(html)[0], /googletagmanager\.com\/gtm\.js\?id=GTM-WVN9TC3K"/);
+  assert.deepEqual(scripts(html), scripts(read('pricing.html')));
   const links = [...html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((m) => m[1]);
   const pricing = [...read('pricing.html').matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(links, pricing);
